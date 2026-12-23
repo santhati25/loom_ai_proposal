@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --page:light-dark(#e9ecf5,#090c13);--bg:light-dark(#ffffff,#161b29);--soft:light-dark(#f3f4f8,#20263a);--ink:light-dark(#10141c,#f1f3f8);--ink2:light-dark(#4a5264,#b7bed0);
+  --page:light-dark(#e9ecf5,#090c13);--w1:light-dark(#e2b13c,#ebbe55);--w2:light-dark(#0e8a74,#4fd1b0);--w3:light-dark(#7a869a,#8d98ae);--bg:light-dark(#ffffff,#161b29);--soft:light-dark(#f3f4f8,#20263a);--ink:light-dark(#10141c,#f1f3f8);--ink2:light-dark(#4a5264,#b7bed0);
   --line:light-dark(#dde0e8,#303850);--blue:light-dark(#2f3fa8,#93a2ff);--blue2:light-dark(#dfe4fb,#262e55);--on:light-dark(#ffffff,#10131c);
   --yel:#ffd34d;--good:light-dark(#0b7a5e,#57d3ac);--good2:light-dark(#d5f0e6,#143a30);--bad:light-dark(#b5401f,#ff9b7a);--bad2:light-dark(#fbe3da,#432318);--est:light-dark(#8d97b3,#7f8aa8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -87,6 +87,9 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
 .msg{background:var(--yel);color:#10141c;border-radius:8px;padding:10px 14px;font-weight:600;font-size:15px;margin:0 0 16px;max-width:none}
 .mini{display:none}footer{border-top:1px solid var(--line);padding:22px 0 90px;color:var(--ink2);font-size:14px}
 #copybox{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);padding:12px}
+/* headline beside the weave */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}.hero h1{font-size:clamp(30px,3.7vw,46px)}.hero svg{display:block;width:100%;height:auto}#weave{overflow:visible}#weave text{fill:var(--ink2);font-weight:600}
+@media(max-width:1000px){.hero{grid-template-columns:1fr 1fr;gap:26px}.hero .lede{font-size:16px}}@media(max-width:680px){.hero{grid-template-columns:1fr;gap:14px}}
 /* one card per section, each opening with a tinted title band */
 :root{--p:28px}
 .sec,.page>.ch,.lab>div>.ch,.fold,.steps>div,.page>.lab>.in{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:0 var(--p) 24px;margin-top:22px}
@@ -115,8 +118,10 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
 <main class="w">
 <!-- OVERVIEW -->
 <section class="page" id="overview">
+  <div class="hero"><div>
   <h1><span data-v="head"></span> LOOM would manage and control all our AI spend.</h1>
   <p class="lede">LOOM is one gateway between our people and every AI model. It counts what each person uses, stops them at a weekly cap, and gives procurement the data to negotiate.</p>
+  </div><div id="weave-box"><svg id="weave" role="img" aria-label="A knot of loose threads, today's separate keys, contracts and bills, pulls straight into an even weave. Five upright threads for the tiers cross three threads for Anthropic, OpenAI and other models. Thicker threads carry more weekly credits."></svg></div></div>
   <div class="sec"><div class="hd"><h3>What we spend on AI, a year</h3></div>
     <div class="stack" id="ov-stack" role="img" aria-label="AI spend a year by provider"></div>
     <div class="prov" id="ov-prov"></div>
@@ -695,7 +700,40 @@ function T(x,y,s,cls,a){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'"'
 function L(x1,y1,x2,y2,st){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" '+st+'/>'}
 
 /* ---------- overview ---------- */
+/* the headline graphic: loose threads pull straight into the weave. hero(t) draws it t seconds in; it plays once each time the page opens, and changing numbers never restarts it */
+var HX=[170,265,360,455,550],HY=[110,165,220],HEND=4.1,hero=null,heroSize='',heroRun=0;
+var still=function(){return !!window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches};
+function buildHero(small){
+  var svg=$('weave'),col=['--w1','--w2','--w3'],ww=TIERS.map(function(t){return 2+Math.sqrt(t.c/1e6)*1.6}),th=[],N=84,f=small?22.5:19;
+  var tx=function(x,y,s,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" style="font-size:'+f+'px">'+s+'</text>'};
+  HX.forEach(function(x,i){th.push([[x,48],[x,284],ww[i],'--blue'])});HY.forEach(function(y,j){th.push([[98,y],[640,y],13,col[j]])});
+  svg.setAttribute('viewBox',small?'-26 14 674 314':'-44 14 692 314');
+  svg.innerHTML='<rect x="98" y="74" width="542" height="184" rx="12" fill="var(--blue2)"/>'+th.map(function(h){return '<path fill="none" stroke="var('+h[3]+')" stroke-linejoin="round"/>'}).join('')+
+    '<g>'+HX.map(function(x,i){return HY.map(function(y,j){return (i+j)%2?'<rect x="'+(x-ww[i]/2).toFixed(1)+'" y="'+(y-8)+'" width="'+ww[i].toFixed(1)+'" height="16" fill="var(--blue)"/>':''}).join('')}).join('')+'</g>'+
+    '<g>'+HX.map(function(x,i){return tx(x,34,TIERS[i].n,'middle')}).join('')+HY.map(function(y,j){return tx(86,y+7,['Anthropic','OpenAI',small?'Others':'Other models'][j],'end')}).join('')+'</g>'+tx(320,316,'','middle');
+  var k=svg.children,P=[].slice.call(k,1,9),panel=k[0],over=k[9],names=k[10],cap=k[11];
+  var cl=function(x){return x<0?0:x>1?1:x},io=function(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2},mix=function(a,b,q){return a+(b-a)*q};
+  /* where thread i lies in the knot, s of the way along it, t seconds in */
+  var knot=function(i,s,t){var a=1.1+(i*.37)%1,b=1.3+(i*.53)%1.1,q=i*1.7;return [320+(205-i*7)*Math.sin(6.283*a*s+q+t*.35)*(.72+.28*Math.cos(9*s+i)),165+(104-i*3)*Math.sin(6.283*b*s+q*1.9-t*.3)]};
+  hero=function(t){
+    var all=1,show=1-Math.pow(1-cl(t/.9),3);
+    th.forEach(function(h,i){
+      var g=io((t-1.3-i*.09)/1.5),m=g>=1?N:Math.max(1,Math.round(N*show)),d='',n;all=Math.min(all,g);
+      if(g>=1)d='M'+h[0]+'L'+h[1];else for(n=0;n<=m;n++){var s=n/N,q=knot(i,s,Math.min(t,3));d+=(n?'L':'M')+mix(q[0],mix(h[0][0],h[1][0],s),g).toFixed(1)+' '+mix(q[1],mix(h[0][1],h[1][1],s),g).toFixed(1)}
+      P[i].setAttribute('d',d);P[i].setAttribute('stroke-width',mix(Math.min(h[2],5),h[2],g).toFixed(2));
+    });
+    panel.setAttribute('opacity',(.55*io((t-1.8)/1.1)).toFixed(3));over.setAttribute('opacity',all>=1?cl((t-3.4)/.4):0);names.setAttribute('opacity',cl((t-3.1)/.6));
+    var end=t>2.5;cap.setAttribute('x',end?369:320);cap.textContent=end?'With LOOM: one gateway, one record':'Today: separate keys, contracts and bills';cap.setAttribute('opacity',end?cl((t-3.1)/.6):cl(t/.5)*(1-cl((t-1.6)/.4)));
+  };
+}
+function fitHero(){var w=$('weave-box').getBoundingClientRect().width,z=w<460?'small':'wide';if(!w||z===heroSize)return;heroSize=z;buildHero(z==='small');if(!heroRun)hero(HEND)}
+function playHero(){
+  fitHero();if(!hero)return;var me=++playHero.n,t0=null;if(still()){hero(HEND);return}
+  heroRun=1;hero(0);requestAnimationFrame(function go(now){if(me!==playHero.n)return;if(t0==null)t0=now;var t=(now-t0)/1000;hero(Math.min(t,HEND));if(t<HEND&&cur==='overview')requestAnimationFrame(go);else heroRun=0});
+}
+playHero.n=0;
 function rOverview(){
+  fitHero();
   var sp=C.sp,rows=['gcp','direct','openai','google','other','seats'].filter(function(k){return sp[k]>0.5});
   $('ov-stack').innerHTML=rows.map(function(k){return '<div class="'+(isEst(k)?'e':'')+'" style="flex:'+(sp[k]/1e6).toFixed(4)+' 1 0;'+(k!=='gcp'&&!isEst(k)?'opacity:.8':'')+'">'+(function(){var r=sp[k]/sp.total*W('ov-stack'),n=[NAME[k],NAME[k].split(' ')[0]].filter(function(t){return r>t.length*9.4+26})[0];return n?'<span>'+n+'</span>':''})()+'</div>'}).join('');
   $('ov-prov').innerHTML=rows.map(function(k){return '<div><b class="n">'+money(sp[k])+'</b>'+NAME[k]+'<br><span class="tag'+(isEst(k)?'':' k')+'">'+(isEst(k)?'Estimate':'Known')+'</span></div>'}).join('');
@@ -956,7 +994,7 @@ function bind(){
   ['k-in','k-out'].forEach(function(id){$(id).addEventListener('input',rHow);$(id).addEventListener('blur',function(){var v=parseNum($(id).value);$(id).value=num(isNaN(v)?0:v);rHow()})});
   all('a[data-open]').forEach(function(a){a.addEventListener('click',function(){$(a.dataset.open).open=true})});
   all('a[data-jump]').forEach(function(a){a.addEventListener('click',function(){var t=a.dataset.jump;setTimeout(function(){$(t).scrollIntoView({block:'start'})},60)})});
-  addEventListener('beforeprint',function(){all('details').forEach(function(d){d.open=true})});
+  addEventListener('beforeprint',function(){if(hero){playHero.n++;heroRun=0;hero(HEND)}all('details').forEach(function(d){d.open=true})});
   $('goteam').addEventListener('click',function(){$('team').scrollIntoView({block:'start'});var f=document.querySelector('[data-seg="bt:all"]');f.focus({preventScroll:true})});
   $('usedisc').addEventListener('click',function(){S.disc=S.pdisc;render();sync(true)});
   $('reest').addEventListener('click',function(){EST.forEach(function(k){S[k]=null});render();sync(true)});
@@ -975,7 +1013,7 @@ function route(){
   var h=location.hash.slice(1);h=OLD[h]||h;if(!PAGES.some(function(p){return p[0]===h}))h='overview';
   cur=h;all('.page').forEach(function(p){p.hidden=p.id!==h});
   all('#nav a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;if(on){a.setAttribute('aria-current','page');var n=$('nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
-  $('mini').hidden=h!=='numbers';render();sync(true);scrollTo(0,0);
+  $('mini').hidden=h!=='numbers';render();sync(true);scrollTo(0,0);if(h==='overview')playHero();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* numbers saved before the five-person team: keep the bills and settings, start the team afresh */
