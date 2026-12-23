@@ -210,7 +210,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
         <div class="seg" role="group" aria-label="How to estimate the other providers"><button type="button" data-seg="scen:known">Known only</button><button type="button" data-seg="scen:light">Others small</button><button type="button" data-seg="scen:avg">Average company</button></div>
         <p class="sub" id="scen-note"></p>
         <div class="f"><label for="i-lighter" class="q"><span>How much work moves to a cheaper model?</span> <output data-o="lighter"></output></label><input type="range" id="i-lighter" data-k="lighter" min="0" max="50" step="1"><small>This is where the saving comes from. 10% is our estimate.</small></div>
-        <div class="f" id="win-row" hidden><label for="i-gwin2" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin2" data-k="gcpWin" min="0" max="100" step="5"><small>Our guess. Limits can't cap a person or move work by themselves.</small></div>
+        <div class="f" id="win-row" hidden><label for="i-gwin2" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin2" data-k="gcpWin" min="0" max="100" step="5"><small>Our guess. Limits work on a whole project, not a person, and don't move work by themselves.</small></div>
         <div class="lb">Where do LOOM's engineers come from?</div>
         <div class="seg" role="group" aria-label="Where LOOM's engineers come from"><button type="button" data-seg="src:realign">Realign people</button><button type="button" data-seg="src:hire">Hire new people</button></div>
         <p class="sub" id="src-note"></p>
@@ -443,6 +443,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   <div class="sec key"><div class="hd"><h3>Three options side by side</h3><p><span data-v="teamAt"></span> <a href="#numbers" data-jump="team">Change where they sit</a> and every cost here updates.</p></div>
     <div class="scroll"><table class="stk" id="opt-tbl"></table></div>
     <div class="f" style="max-width:520px;margin:20px 0 6px"><label for="i-gwin" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin" data-k="gcpWin" min="0" max="100" step="5"></div>
+    <p id="gcp-match" style="margin:14px 0 6px;font-size:18px"></p>
     <p class="sub"><span data-v="gcpt"></span></p>
       <p class="sub" style="margin:10px 0 0">The highlighted column is the version chosen on <a href="#numbers">Try the numbers</a>, where you can change any figure.</p></div>
   <div class="ch"><div class="hd"><h4>Left after maintenance, every year</h4><p class="cap">Savings minus maintenance.</p></div><div id="c-opts"></div></div>
@@ -496,7 +497,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <li><b>Other providers:</b> estimated from the average company's split in <a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures' 2026 survey</a>: Anthropic 55%, OpenAI 31%, Google 9%, the rest 5%. It covers what US companies spend on calling models directly, not seat licences. Menlo is an investor in Anthropic and OpenRouter, so treat it with care. "Others small" assumes they add 25% to our Claude spend.</li>
       <li><b>Model prices:</b> <a href="https://cloud.google.com/model-garden/partner-models/pricing">Google's price list for Claude</a> and <a href="https://developers.openai.com/api/docs/pricing">OpenAI's price list</a>, both checked on 22 December 2026.</li>
       <li><b>Build and maintenance costs, tier sizes and the tier split:</b> our own estimates. They leave out a chat page of our own, and bringing in usage data from the vendors' apps.</li>
-      <li><b>GCP limits:</b> we assume they win half of the saving LOOM would make on the same spend. Nobody has measured it.</li>
+      <li><b>GCP limits:</b> mostly a settings change. We start from three weeks to agree limits with each team and switch them on, then half a day a week, and from a quarter of the saving LOOM would make on the same spend. Nobody has measured it. <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps">Google's spend caps</a> work by project and by month, and its guide doesn't say whether Claude counts towards them. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/quotas">Claude's own limits</a> are per minute, for each model family.</li>
       <li><b>Cost of an engineer:</b> $300K in the US is our placeholder. $220K in London starts from <a href="https://www.levels.fyi/t/software-engineer/levels/senior/locations/london-gbr">reported senior pay</a> of about £135K, plus overheads. $100K in India is near the top of published guides, which run from <a href="https://msna.co.in/gcc/cost-to-set-up-a-gcc-in-india/">$25K</a> to <a href="https://jumpgrowth.com/blog/gcc-india-vs-onshore-development-costs/">$105K</a>.</li>
       <li><b>The team:</b> five engineers for the full scope, two in the US, one in London and two in India, is our assumption. The first version has two, one in the US and one in India. If we realign people, we still count their full cost.</li>
       <li><b>Hiring:</b> 20% of a year's cost for each new engineer. <a href="https://www.secondtalent.com/resources/direct-hire-placement-fees/">Recruiters most often charge 20% of first-year salary</a>, and we apply it to the full cost with overheads. HR should replace it.</li>
@@ -520,15 +521,15 @@ var OPTS=[
 /* where the engineers sit: US, London, India. O[k].eng is the US count, so older saved numbers still work */
 var SITES=[{k:'us',n:'the US',h:'eng',b:'bUs',r:'eng'},{k:'ldn',n:'London',h:'ldn',b:'bLdn',r:'engL'},{k:'ind',n:'India',h:'ind',b:'bInd',r:'engI'}];
 function fresh(){return {
-  v:4,
+  v:5,
   gcp:2000000,direct:0,openai:null,google:null,other:null,seats:0,scen:'avg',growth:0,ramp:0,
   regional:0,older:0,batch:0,disc:0,
-  capcut:0,lighter:10,lightPrice:50,countAll:false,gcpWin:50,
+  capcut:0,lighter:10,lightPrice:50,countAll:false,gcpWin:25,
   opt:'full',eng:300000,engL:220000,engI:100000,ops:180000,
   bt:'all',rt:'all',bUs:1,bLdn:1,bInd:1,slow:25,
   src:'realign',hirePct:20,                               /* where the people come from, and the one-off cost of a new hire as a share of a year's cost */
   O:{
-    gcp:{weeks:13,review:25000,eng:0.5,ldn:0,ind:0,ops:0.25,host:0,lic:0,sec:5000,neu:null},
+    gcp:{weeks:3,review:0,eng:0.1,ldn:0,ind:0,ops:0,host:0,lic:0,sec:0,neu:null},
     first:{weeks:78,review:50000,eng:1,ldn:0,ind:1,ops:1,host:60000,lic:60000,sec:50000,neu:null},
     full:{weeks:114,review:50000,eng:2,ldn:1,ind:2,ops:1,host:100000,lic:100000,sec:50000,neu:null}
   },
@@ -664,7 +665,7 @@ function money(n){
   return s+'$'+Math.round(a);
 }
 function signed(n){return (n>0.5?'+':'')+money(n)}
-function pct(x,d){return isFinite(x)?trim0(fix(x*100,d==null?1:d))+'%':'n/a'}
+function pct(x,d){return isFinite(x)?trim0(fix(x*100,d==null?(Math.abs(x)<0.02-1e-9?2:1):d))+'%':'n/a'}
 function num(n){return Math.round(n).toLocaleString('en-US')}
 function mo(m){if(!isFinite(m))return 'None';if(m<1)return 'Under a month';var r=Math.round(m*(1+1e-12));if(m>=60)return trim0(fix(m/12,1))+' years';return r+(r===1?' month':' months')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -682,7 +683,9 @@ function sitesOf(f){return names(SITES.filter(f).map(function(q){return q.n}))}
 function builtIn(){return sitesOf(function(q){return S[q.b]>0})||'the US'}
 function keptIn(k){return sitesOf(function(q){return S.O[k][q.h]>0})||'no one'}
 function same(k){return builtIn()===keptIn(k)}
-function engs(n){return n>0?(Math.abs(n-0.5)<1e-9?'half an engineer':showNum(n)+(n===1?' engineer':' engineers')):'no engineers'}
+/* less than half a person reads as time in the week */
+function partTime(n){var d=n*5;return d<0.4999?'a few hours a week':Math.abs(d-0.5)<1e-9?'half a day a week':Math.abs(d-1)<1e-9?'a day a week':showNum(d)+' days a week'}
+function engs(n){return n>0?(n<0.4999?'one engineer, '+partTime(n):Math.abs(n-0.5)<1e-9?'half an engineer':showNum(n)+(n===1?' engineer':' engineers')):'no engineers'}
 function cap1(t){return t.charAt(0).toUpperCase()+t.slice(1)}
 /* where they sit, in one phrase */
 function placed(k){return C.o[k].t.people===0?'built in '+builtIn()+', with nobody to maintain it':same(k)?'in '+builtIn():'built in '+builtIn()+', maintained in '+keptIn(k)}
@@ -697,15 +700,21 @@ function paysText(){
   if(b.net>a.net)return s+(b.cov>a.cov+0.5?'At these numbers the full scope returns more a year, because it covers more spend.':'At these numbers the full scope returns more a year.');
   return s+'At these numbers, the first version returns more a year.';
 }
-function gcpText(){
-  var g=C.o.gcp,a=C.o.first,f=C.o.full,base=g.l.base,x=base>0?(f.net+g.run-(S.countAll?g.l.procCov:0))/base*100:null,s='';
-  if(g.net>f.net)s=' <b>On these settings, limits alone return more than the full scope.</b>';
-  else if(x!=null&&x<100)s=' The full scope returns more unless they win over '+Math.round(x)+'%.';
-  else if(x!=null)s=' The full scope returns more even if they win all of it.';
-  if(g.net>a.net&&a.net<f.net)s+=' The first version returns less than limits alone, because it costs more to maintain. It’s the step to the full scope.';
-  return 'We assume GCP limits win '+S.gcpWin+'% of the saving LOOM would make on the same spend. That’s our guess, for tech to confirm. Limits cap a project, not a person, and each team would still have to move its own work to a cheaper model.'+s;
+/* the share at which limits alone would match the first version, said plainly next to the slider */
+function matchText(){
+  var g=C.o.gcp,a=C.o.first,y=g.l.base>0?(a.net+g.run-(S.countAll?g.l.procCov:0))/g.l.base*100:null;
+  if(y==null||a.net<g.net||y>=100)return '';
+  return 'If limits won about <b>'+Math.round(y)+'%</b> of LOOM’s saving, they’d return as much as the first version'+(g.run<a.run*0.5?', for far less money':'')+'.';
 }
-var WHAT={gcp:'Spending limits set inside Google Cloud, not LOOM. Cheapest, and can start now.',first:'A pilot of LOOM, for Claude through GCP only, with a weekly cap for each person.',full:'The same LOOM, for every vendor and our in-house systems.'};
+function gcpText(){
+  var g=C.o.gcp,a=C.o.first,f=C.o.full,base=g.l.base,need=function(o){return base>0?(o.net+g.run-(S.countAll?g.l.procCov:0))/base*100:null},x=need(f),s='';
+  if(g.net>f.net)s+=' <b>On these settings, limits alone return more than the full scope.</b>';
+  else if(x!=null&&x<100)s+=' The full scope returns more unless they win over '+Math.round(x)+'%.';
+  else if(x!=null)s+=' The full scope returns more even if they win all of it.';
+  if(g.net>a.net&&a.net<f.net)s+=' The first version returns less than limits alone, because it costs more to maintain. It’s the step to the full scope.';
+  return 'We assume GCP limits win '+S.gcpWin+'% of the saving LOOM would make on the same spend. That’s our guess, for tech to confirm. Limits work on a whole project, not a person, and they don’t move work to a cheaper model by themselves.'+s;
+}
+var WHAT={gcp:'Limits switched on inside Google Cloud, not LOOM. Mostly a settings change, so it can start now.',first:'A pilot of LOOM, for Claude through GCP only, with a weekly cap for each person.',full:'The same LOOM, for every vendor and our in-house systems.'};
 /* the headline names only what we know: Claude through GCP until other bills are typed in */
 function headText(){
   var sp=C.sp,kn=['gcp','direct','openai','google','other','seats'].filter(function(k){return sp[k]>0.5&&!isEst(k)});
@@ -720,7 +729,7 @@ function compute(){
   var c=C.c,sp=C.sp,t=C.t,est=sp.total-sp.known;
   return {head:headText(),known:money(sp.known),total:money(sp.total),model:money(sp.model),
     gcpTag:S.gcp===2000000?'From SQ':'You typed this',saver:S.opt==='gcp'?'GCP limits save':'LOOM saves',yr1:S.growth>0?', in year one':'',
-    basis:(typed(S)===BASE?'These are working estimates. Only the Claude bill through GCP and the headcount came from SQ.':'These use numbers typed in on Try the numbers. Anything striped is still an estimate.')+' We assume '+engs(c.t.people)+' for '+(S.opt==='gcp'?'GCP limits':'the '+runName())+(c.t.people>0?', in '+keptIn(S.opt):'')+'.',
+    basis:(typed(S)===BASE?'These are working estimates. Only the Claude bill through GCP and the headcount came from SQ.':'These use numbers typed in on Try the numbers. Anything striped is still an estimate.')+' We assume '+engs(c.t.people)+(c.t.people>0&&c.t.people<0.4999?',':'')+' for '+(S.opt==='gcp'?'GCP limits':'the '+runName())+(c.t.people>0?', in '+keptIn(S.opt):'')+'.',
     teamAt:C.o.full.t.people===0?'LOOM is costed as built in '+builtIn()+', with nobody to maintain it.':same('full')?'Engineers are costed in '+builtIn()+'.':'Engineers are costed as building in '+builtIn()+', and maintaining the full scope in '+keptIn('full')+'.',
     bothPay:bothPay(c),otherPay:otherPay(c)?otherPay(c)+'.':'',once:c.hire>0.5?money(c.once)+' to build and hire':money(c.build)+' to build',runFor:S.opt==='gcp'?'GCP limits only':c.n.charAt(0).toLowerCase()+c.n.slice(1),
     pays:paysText(),ovgcp:ovText(),fee:money(orFee(S,C.sp.model)),gcpt:gcpText().replace(/<[^>]+>/g,''),con:S.M.con&&S.M.con.a!=null?pct(S.M.con.a/100,0):'Not known',conNote:S.M.con&&S.M.con.a!=null?'From the scorecard':'Needs a list from every team',
@@ -798,7 +807,7 @@ function rNumbers(){
   $('hire-row').hidden=S.src!=='hire'||isG;
   var none=c.t.people===0,alt=otherPay(c),wd=alt.indexOf('No ')===0?alt+'.':'Payback would be '+alt.charAt(0).toLowerCase()+alt.slice(1)+'.';
   $('src-note').textContent=isG?'GCP limits need '+engs(c.t.people)+', so there’s nobody to hire. This changes both versions of LOOM.':none?'There are no engineers to move or hire.':S.src==='hire'?'Adds '+money(c.hire)+' once, for '+(c.hires===1?'1 new engineer':showNum(c.hires)+' new engineers')+'. Hiring would also delay the start, which isn’t counted. '+wd:'No hiring cost. We still count their full cost every year, because they’d stop doing other work. '+wd;
-  if(S.opt==='gcp')$('story').innerHTML=$('story').innerHTML.replace('LOOM’s GCP limits only covers','Setting limits in GCP covers');
+  if(S.opt==='gcp')$('story').innerHTML=$('story').innerHTML.replace('LOOM’s GCP limits only covers','Setting limits in GCP covers').replace('and the build pays','and the set-up pays');
   drawTeam();drawCum();drawHeat();
 }
 var PLACE={all:'All three',us:'US',ldn:'London',ind:'India',mix:'London and India'};
@@ -807,7 +816,7 @@ function drawTeam(){
   all('[data-seg^="bt:"]').forEach(function(e){e.setAttribute('aria-pressed',e.dataset.seg==='bt:'+bi?'true':'false')});
   all('[data-seg^="rt:"]').forEach(function(e){e.setAttribute('aria-pressed',e.dataset.seg==='rt:'+ri?'true':'false')});
   var d=us.run-c.run,none=c.t.people===0,what=k==='gcp'?'Setting GCP limits':'LOOM’s '+runName();
-  $('team-story').innerHTML=what+' costs <b>'+money(c.build)+'</b> to build'+(none?' in '+builtIn()+', with no engineers to maintain it':same(k)?' and <b>'+money(c.run)+'</b> a year to maintain, with engineers in '+builtIn():' in '+builtIn()+', and <b>'+money(c.run)+'</b> a year to maintain with engineers in '+keptIn(k))+'. '+(none?'':Math.abs(d)<0.5?'':'That is <b>'+money(Math.abs(d))+'</b> a year '+(d>0?'less':'more')+' to maintain than a US team. ')+(c.t.builders>0?'':' Add at least one builder. Until then we use the US cost.');
+  $('team-story').innerHTML=what+' costs <b>'+money(c.build)+'</b> to '+(k==='gcp'?'set up':'build')+(none?' in '+builtIn()+', with no engineers to maintain it':same(k)?' and <b>'+money(c.run)+'</b> a year to maintain, with engineers in '+builtIn():' in '+builtIn()+', and <b>'+money(c.run)+'</b> a year to maintain with engineers in '+keptIn(k))+'. '+(none?'':Math.abs(d)<0.5?'':'That is <b>'+money(Math.abs(d))+'</b> a year '+(d>0?'less':'more')+' to maintain than a US team. ')+(c.t.builders>0?'':' Add at least one builder. Until then we use the US cost.');
   if(own)rows.push({p:'you',net:c.net,build:c.build,hire:c.hire,run:c.run,pay:c.pay});
   $('new-n').textContent=k==='gcp'?'':engs(c.t.people);$('new-row').hidden=S.src!=='hire'||k==='gcp';
   var mx=Math.max.apply(null,rows.map(function(o){return Math.abs(o.net)}).concat([1]));
@@ -816,10 +825,10 @@ function drawTeam(){
   /* weekday cover */
   var cv=cover(S,k),id='c-cover',w=W(id),lw=w<520?64:90,X=function(t){return lw+(w-lw-4)*t/24},s='';
   [[0,w<520?'12am':'Midnight','start'],[6,'6am','middle'],[12,'Noon','middle'],[18,'6pm','middle'],[24,w<520?'12am':'Midnight','end']].forEach(function(t){s+=L(X(t[0]),0,X(t[0]),104,'stroke="var(--line)"')+T(X(t[0]),122,t[1],'m',t[2])});
-  SITES.forEach(function(q,i){var y=i*34,a=DAY[q.k],n=S.O[k][q.h];s+=T(0,y+19,PLACE[q.k],n>0?'b':'m')+'<rect x="'+X(0)+'" y="'+y+'" width="'+(X(24)-X(0))+'" height="26" rx="4" fill="var(--soft)"/>'+(n>0?'<rect class="cv" x="'+X(a[0]).toFixed(1)+'" y="'+y+'" width="'+(X(a[1])-X(a[0])).toFixed(1)+'" height="26" rx="4" fill="var(--blue)"/><text x="'+((X(a[0])+X(a[1]))/2).toFixed(1)+'" y="'+(y+18)+'" text-anchor="middle" style="fill:var(--on);font-weight:700">'+showNum(n)+(n===1?' person':' people')+'</text>':T((X(0)+X(24))/2,y+18,'No one','m','middle'))});
+  SITES.forEach(function(q,i){var y=i*34,a=DAY[q.k],n=S.O[k][q.h];s+=T(0,y+19,PLACE[q.k],n>0?'b':'m')+'<rect x="'+X(0)+'" y="'+y+'" width="'+(X(24)-X(0))+'" height="26" rx="4" fill="var(--soft)"/>'+(n>0?'<rect class="cv" x="'+X(a[0]).toFixed(1)+'" y="'+y+'" width="'+(X(a[1])-X(a[0])).toFixed(1)+'" height="26" rx="4" fill="var(--blue)"/><text x="'+((X(a[0])+X(a[1]))/2).toFixed(1)+'" y="'+(y+18)+'" text-anchor="middle" style="fill:var(--on);font-weight:700">'+(n<0.4999?cap1(partTime(n)):showNum(n)+(n===1?' person':' people'))+'</text>':T((X(0)+X(24))/2,y+18,'No one','m','middle'))});
   $(id).innerHTML='<svg width="'+w+'" height="128" viewBox="0 0 '+w+' 128" role="img" aria-label="Weekday hours when someone is at work: '+showNum(cv.hours)+' of 24">'+s+'</svg>';
   var n=Math.floor(c.t.people+1e-9),rest=showNum(24-cv.hours);
-  $('cover-story').innerHTML=none?'With no engineers to maintain it, nobody is at work.':'Someone is at work for <b>'+showNum(cv.hours)+' hours</b> of each weekday. '+(k==='gcp'?'Limits in Google Cloud keep working by themselves.':n>=5?'They take turns on call for the other '+rest+' hours and weekends, about one week in '+n+' each.'+(n<8?' That is workable but thin: Google plans for eight, with two people on call.':''):k==='first'?'Nobody is on call for the other '+rest+' hours, or at weekends. If LOOM goes down then, tools would have to go straight to Google, with the GCP limits still on.':'That’s too few to cover the other '+rest+' hours and weekends themselves, so an existing on-call team would have to help.');
+  $('cover-story').innerHTML=none?'With no engineers to maintain it, nobody is at work.':k==='gcp'?'Limits in Google Cloud work by themselves, day and night. Someone only needs to review them in office hours.':'Someone is at work for <b>'+showNum(cv.hours)+' hours</b> of each weekday. '+(n>=5?'They take turns on call for the other '+rest+' hours and weekends, about one week in '+n+' each.'+(n<8?' That is workable but thin: Google plans for eight, with two people on call.':''):k==='first'?'Nobody is on call for the other '+rest+' hours, or at weekends. If LOOM goes down then, tools would have to go straight to Google, with the GCP limits still on.':'That’s too few to cover the other '+rest+' hours and weekends themselves, so an existing on-call team would have to help.');
 }
 function runName(){return C.c.n.toLowerCase().replace('gcp','GCP')}
 function drawCum(){
@@ -957,6 +966,7 @@ function rOptions(){
     ['What we get back'],['Savings, every year',function(o){return money(o.save)}],['Left after maintenance, every year',function(o){return '<span class="'+(o.net>=0?'good':'bad')+'">'+signed(o.net)+'</span>'},2],
     ['How soon and how sure'],['Build paid back, if we realign people',function(o){return mo(o.payRe)},1],['Build paid back, if we hire',function(o){return o.hireIf>0.5?mo(o.payHi)+', with '+money(o.hireIf)+' to hire':o.k==='gcp'?'Nobody to hire':mo(o.payHi)}],['Savings needed to cover maintenance',function(o){return pct(o.be)+' (we assume '+pct(o.rate)+')'}],['Main drawback',function(o){return AG[o.k]}]].map(function(r){return r.length===1?'<tr class="grp"><th scope="rowgroup">'+r[0]+'</th>'+K.map(function(o){return '<td class="'+(o.k===S.opt?'pick':'')+'"></td>'}).join('')+'</tr>':'<tr'+(r[2]===2?' class="top"':'')+'><td><b>'+r[0]+'</b></td>'+cell(r[1],r[2])+'</tr>'}).join('')+'</tbody>';
   /* net bars around zero */
+  $('gcp-match').innerHTML=matchText();$('gcp-match').hidden=!matchText();
   var id='c-opts',w=W(id),rh=46,lw=w<520?0:170,lo=Math.min.apply(null,K.map(function(o){return o.net}).concat([0])),hi=Math.max.apply(null,K.map(function(o){return o.net}).concat([0])),pad=78,x0=lw+(lo<0?pad:4),x1=w-pad;if(hi-lo<1)hi=lo+1;
   var X=function(v){return x0+(x1-x0)*(v-lo)/(hi-lo)},step=lw?rh:66,h=step*K.length+6,s='';
   K.forEach(function(o,i){var y=i*step+(lw?8:26),a=X(Math.min(0,o.net)),b=X(Math.max(0,o.net));s+=(lw?T(0,y+20,o.n,o.k===S.opt?'b':''):T(0,y-7,o.n,o.k===S.opt?'b':''))+'<rect x="'+a.toFixed(1)+'" y="'+y+'" width="'+Math.max(2,b-a).toFixed(1)+'" height="30" rx="4" fill="var(--'+(o.net>=0?'blue':'bad')+')"/>'+(o.net>=0?T(b+8,y+20,signed(o.net),'b n'):T(a-8,y+20,signed(o.net),'b n','end'))});
@@ -986,7 +996,7 @@ function rPlan(){
   var sp=C.sp,q=function(k){return isEst(k)?money(sp[k])+' a year, estimated':money(sp[k])+' a year, typed in'};
   $('confirm').innerHTML=[['Claude through GCP: is the bill before or after a discount?',money(sp.gcp)+' a year','Finance'],['What we pay OpenAI, Google and others',money(sp.rest)+' a year'+(EST.some(isEst)?', estimated':''),'Finance, every team'],['What LOOM costs to build and maintain',money(C.o.full.build)+' and '+money(C.o.full.run)+' a year, full scope','Tech'],['Which teams would the engineers come from, and do we realign or hire?',cap1(engs(C.o.full.t.people))+(C.o.full.t.people===0?'':S.src==='hire'?', '+hiredText(C.o.full):', moved from other teams'),'Tech, HR'],
     ['Which apps can we route through LOOM, and which do we replace?','Claude desktop can. ChatGPT chat is unclear','Tech, IT, OpenAI'],
-    ['How much of LOOM’s saving could GCP limits win alone?',S.gcpWin+'%, our guess','Tech'],
+    ['How much of LOOM’s saving could GCP limits win alone?',S.gcpWin+'%, our guess','Tech'],['Do Google’s spend caps count Claude?','Google’s guide doesn’t say','Google, tech'],
     ['Where will the engineers sit, and what do they cost there?',C.o.full.t.people>0&&same('full')?'Costed in '+builtIn():cap1(placed('full')),'Tech, HR, finance'],
     ['What does it cost to hire an engineer?',S.hirePct+'% of a year’s cost, our estimate','HR'],['Could an existing on-call team cover nights and weekends?',C.o.full.t.people>=5?'Assumed no. LOOM’s engineers take turns':'Assumed yes','Tech'],['If LOOM’s first version goes down, can tools go straight to GCP?','Assumed yes','Tech'],
     ['How much spend is people, not in-house systems',S.peopleShare===100?'Not known, shown as 100%':S.peopleShare+'%','Finance, tech'],['Discounts and commitments we already have','Not known','Procurement, finance'],['Do we have Claude Enterprise, or only GCP?','Not known','IT, procurement'],['Whether our data must stay in one region','Not known','Legal, InfoSec'],['Can we enforce all five controls?','Assumed yes','InfoSec, IT'],['Is OpenRouter still an option, and at what fee?','Open','Tech, procurement']].map(function(r,i){return '<tr><td>'+(i<4?'<b>'+r[0]+'</b>':r[0])+'</td><td data-l="Today">'+r[1]+'</td><td data-l="Who">'+r[2]+'</td></tr>'}).join('');
@@ -1070,9 +1080,16 @@ function route(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* numbers saved before the five-person team: keep the bills and settings, start the team afresh */
-function lift(d){if(!d||d.v!==3)return d;var c=JSON.parse(JSON.stringify(d));['O','bt','rt','bUs','bLdn','bInd'].forEach(function(k){delete c[k]});if(c.opt==='own')c.opt='full';c.v=4;return c}
+function lift(d){
+  if(!d||(d.v!==3&&d.v!==4))return d;var c=JSON.parse(JSON.stringify(d));
+  if(c.v===3){['O','bt','rt','bUs','bLdn','bInd'].forEach(function(k){delete c[k]});if(c.opt==='own')c.opt='full'}
+  /* GCP limits were first costed as a small project. Anyone who never changed those numbers moves to the settings-only cost */
+  var g=c.O&&c.O.gcp,near=function(a,b){return Math.abs(a-b)<1e-9};
+  if(g&&g.weeks===13&&g.review===25000&&g.ops===0.25&&g.sec===5000&&!g.host&&!g.lic&&near((g.eng||0)+(g.ldn||0)+(g.ind||0),0.5)){var n=fresh().O.gcp,a=placeTeam(n.eng,SPOTS.indexOf(c.rt)>=0?c.rt:'all');n.eng=a[0];n.ldn=a[1];n.ind=a[2];c.O.gcp=n}
+  if(c.gcpWin===50)delete c.gcpWin;
+  c.v=5;return c}
 function adopt(d){                                       /* saved numbers, checked field by field */
-  d=lift(d);if(!d||d.v!==4)return;var f=fresh();
+  d=lift(d);if(!d||d.v!==5)return;var f=fresh();
   Object.keys(f).forEach(function(k){var a=f[k],b=d[k];if(b===undefined)return;if(EST.indexOf(k)>=0){if(b===null||(typeof b==='number'&&isFinite(b)&&b>=0))f[k]=b}else if(typeof a==='number'){if(typeof b==='number'&&isFinite(b)&&b>=0)f[k]=b}else if(typeof a==='boolean')f[k]=!!b});
   all('input[type=range][data-k]').forEach(function(e){var k=e.dataset.k;if(typeof f[k]==='number'&&(f[k]<+e.min||f[k]>+e.max))f[k]=fresh()[k]});
   if([1,2,3,5].indexOf(f.years)<0)f.years=fresh().years;f.people=Math.round(f.people);
@@ -1085,7 +1102,7 @@ function adopt(d){                                       /* saved numbers, check
   S=f;
 }
 var booted=false;
-function start(d){if(booted)return;booted=true;var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(KEY3))}catch(e){}adopt(d&&(d.v===4||d.v===3)?d:o);bind();buildScore();label();route()}
+function start(d){if(booted)return;booted=true;var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(KEY3))}catch(e){}adopt(d&&(d.v===5||d.v===4||d.v===3)?d:o);bind();buildScore();label();route()}
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return S});
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||null);
