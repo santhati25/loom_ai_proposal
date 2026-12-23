@@ -42,7 +42,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:700;text
 td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:last-child td{border-bottom:0;padding-bottom:4px}td.r,th.r{text-align:right}td:last-child,th:last-child{padding-right:0}
 .pick{background:var(--blue2)}td.pick+td,th.pick+th{padding-left:12px}#reest{margin-bottom:14px;text-align:left}td.pick .good{color:light-dark(#075f48,#57d3ac)}td.pick,th.pick{padding-left:12px;padding-right:12px!important}
 .figs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 18px}.figs>div{padding:4px 18px 4px 0}.figs>div+div{padding-left:18px;border-left:1px solid var(--line)}
-.figs .k{font-size:14px;color:var(--ink2);font-weight:600}.figs .v{font-size:clamp(25px,2.9vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* labels, numbers and notes each share a row, so the numbers line up however long a label is */
+@supports(grid-template-rows:subgrid){.figs{grid-auto-rows:auto}.figs>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}.figs .k{align-self:end}}
+#yr-bill{grid-template-columns:repeat(3,1fr)}
+.figs .k{font-size:14px;color:var(--ink2);font-weight:600}.figs .v{padding:3px 0;font-size:clamp(25px,2.9vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .figs .s{font-size:14px;color:var(--ink2);line-height:1.4}.slab{background:var(--yel);color:#10141c;padding:0 8px;margin-left:-8px;border-radius:4px}
 .lab .figs .v{font-size:clamp(23px,2.2vw,27px)}.card .tag:not(.g):not(.y):not(.b){background:var(--bg)}#opt-tbl td+td,#opt-tbl th+th{padding-left:12px}.link{text-align:left}
 .good{color:var(--good)}.bad{color:var(--bad)}
@@ -81,6 +84,10 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
 .meter{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:visible}.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--blue)}.meter u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
 .mi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mi label{font-size:13px;font-weight:600;color:var(--ink2)}.mi input{margin-top:2px}
 /* flow */
+/* year by year: savings next to a cost split by what makes it rise */
+#growbox{scroll-margin-top:90px}.yrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.yrs>div{text-align:center}.yrs b{display:block;font-size:22px;line-height:1.2}.yrs small{font-size:14px;color:var(--ink2)}
+.yrs .pr{display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:200px;margin:4px 0 6px;border-bottom:2px solid var(--line)}.yrs .pr>div{width:84px;display:flex;flex-direction:column;justify-content:flex-end}.yrs .pr span{font-size:14px;font-weight:700;padding-bottom:4px}.yrs i{display:block;margin-top:2px}.yrs span+i{border-radius:5px 5px 0 0;margin-top:0}
+.yrs .s,.keys .s{background:var(--good)}.yrs .u,.keys .u{background:var(--w1)}.yrs .p,.keys .p{background:var(--bad)}.yrs .a,.keys .a{background:var(--w3)}
 /* the three route graphics: gx live route, gq one request, gw without and with */
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--blue)}
 .gx,.gw{--ln:light-dark(#bcc4df,#4a5578);--dt:light-dark(#2f3fa8,#e6e9f4)}.gx p{margin:0}
@@ -133,9 +140,10 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   .gq .n2{border-radius:14px 14px 0 0}.gq .n2::after{display:none}.gq>.gq-no{justify-self:stretch;margin-top:-27px;border-radius:0 0 14px 14px}.gq-no::before{display:none}.gq-no::after{content:"";position:absolute;left:50%;bottom:-17px;margin-left:-7px;width:9px;height:9px;border:solid var(--blue);border-width:3px 3px 0 0;transform:rotate(135deg)}
   .gw,#how .two{grid-template-columns:1fr}}
 @media(max-width:350px){.pill .ic{display:none}}
-@media(max-width:760px){.two,.steps,.six{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr;gap:18px 0}.figs>div:nth-child(odd){padding-left:0;border-left:0}.prov{grid-template-columns:1fr 1fr}
+@media(max-width:760px){.two,.steps,.six{grid-template-columns:1fr}.figs{grid-template-columns:1fr 1fr}.figs>div:nth-child(odd){padding-left:0;border-left:0}.figs>div:nth-child(n+3) .k{padding-top:16px}
+  #yr-bill{display:block}#yr-bill>div{display:grid;grid-template:auto auto/1fr auto;column-gap:14px;padding:10px 0;border-left:0;border-top:1px solid var(--line)}#yr-bill .k{padding-top:0}#yr-bill .v{grid-area:1/2/3/3;align-self:center;padding:0}#yr-bill .s{grid-area:2/1}.prov{grid-template-columns:1fr 1fr}
   .stack{height:60px}}
-@media(max-width:600px){:root{--p:16px}.pill{padding:4px 10px;gap:8px;font-size:15px}.gx-o{gap:8px}.gx-o>div{display:block;padding:10px 6px;text-align:center;font-size:14px}.gx-o i{display:block;margin:0 auto 6px}.gx-o small{font-size:13px}
+@media(max-width:600px){:root{--p:16px}.yrs{gap:8px}.yrs b{font-size:19px}.yrs .pr{gap:6px}.yrs .pr>div{width:47%;max-width:60px}.yrs .pr span{font-size:12.5px;letter-spacing:-.02em}.pill{padding:4px 10px;gap:8px;font-size:15px}.gx-o{gap:8px}.gx-o>div{display:block;padding:10px 6px;text-align:center;font-size:14px}.gx-o i{display:block;margin:0 auto 6px}.gx-o small{font-size:13px}
   .gw>div{padding:14px 12px 16px}.gw-g{grid-template-columns:88px 1fr 78px}.ok .gw-g{grid-template-columns:88px 1fr 60px 1fr 78px}.gw-s span{font-size:13px;padding:0 5px;gap:6px}.gw-m{height:64px;font-size:13px}.gw-m svg{width:24px;height:24px}.w{padding:0 14px}.sec,.page>.ch,.lab>div>.ch,.fold,.steps>div{margin-top:16px}.steps>div,.first{margin-top:0}.page>.lab,.steps{margin-top:16px;gap:16px}.lab{gap:16px}.hd h3,.hd h4{font-size:19px}.stk tbody tr:last-child{border-bottom:0;padding-bottom:0}.stk tbody tr:first-child{padding-top:0}.five{grid-template-columns:1fr}.bar{grid-template-columns:1fr;gap:3px}table{font-size:14px}
   #opt-tbl .grp{padding:22px 0 6px;border-bottom-width:2px}#opt-tbl .grp:first-child{padding-top:0}#opt-tbl .grp td{display:none}#opt-tbl .grp th{display:block;padding:0!important;border:0;font-size:18px}.stk thead{display:none}.stk tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stk td{display:flow-root;border:0;padding:3px 0;padding-left:8.6em!important;text-align:left}.stk td:first-child{padding-left:0!important;font-size:17px}
   .stk td:not(:first-child)::before{content:attr(data-l);float:left;width:8em;margin-left:-8.6em;color:var(--ink2);font-size:13px;font-weight:600}}
@@ -164,9 +172,10 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   <div class="figs">
     <div><div class="k"><span data-v="totLab"></span>, a year</div><div class="v"><span class="slab" data-v="total"></span></div><div class="s" data-v="totalNote"></div></div>
     <div><div class="k">People</div><div class="v" data-v="people"></div><div class="s"><span data-v="perHead"></span> each a month, on average</div></div>
-    <div><div class="k">Left after maintenance, a year</div><div class="v" data-v="net"></div><div class="s"><span data-v="optName"></span>, if it saves <span data-v="rate"></span></div></div>
+    <div><div class="k">Left after maintenance, year 1</div><div class="v" data-v="net"></div><div class="s"><span data-v="optName"></span>, if it saves <span data-v="rate"></span></div></div>
     <div><div class="k">Payback</div><div class="v" data-v="pay"></div><div class="s"><span data-v="bothPay"></span></div></div>
   </div>
+  <p style="margin:14px 0 6px">Savings are against what we'd otherwise spend, so if AI use grows, the bill can still go up. <span data-v="grow"></span></p>
   <p class="sub"><span data-v="basis"></span> <a href="#numbers" data-open="bills">Put in the real numbers</a> and every page updates.</p></div>
 
   <div class="sec"><div class="hd"><h3>What LOOM gives each of us</h3></div>
@@ -210,6 +219,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
         <div class="seg" role="group" aria-label="How to estimate the other providers"><button type="button" data-seg="scen:known">Known only</button><button type="button" data-seg="scen:light">Others small</button><button type="button" data-seg="scen:avg">Average company</button></div>
         <p class="sub" id="scen-note"></p>
         <div class="f"><label for="i-lighter" class="q"><span>How much work moves to a cheaper model?</span> <output data-o="lighter"></output></label><input type="range" id="i-lighter" data-k="lighter" min="0" max="50" step="1"><small>This is where the saving comes from. 10% is our estimate.</small></div>
+        <div class="f" id="growbox"><label for="i-growth" class="q"><span>How fast does AI spend grow, a year?</span> <output data-o="growth"></output></label><input type="range" id="i-growth" data-k="growth" min="0" max="100" step="5"><small>0% means spend stays flat. We don't know SQ's rate yet.</small></div>
         <div class="f" id="win-row" hidden><label for="i-gwin2" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin2" data-k="gcpWin" min="0" max="100" step="5"><small>Our guess. Limits work on a whole project, not a person, and don't move work by themselves.</small></div>
         <div class="lb">Where do LOOM's engineers come from?</div>
         <div class="seg" role="group" aria-label="Where LOOM's engineers come from"><button type="button" data-seg="src:realign">Realign people</button><button type="button" data-seg="src:hire">Hire new people</button></div>
@@ -224,7 +234,6 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
         <div class="f"><label for="i-other">Everyone else <span class="tag" data-tag="other"></span></label><input type="text" inputmode="decimal" id="i-other" data-k="other"></div>
         <div class="f"><label for="i-direct">Claude bought outside GCP <span class="tag">Not known</span></label><input type="text" inputmode="decimal" id="i-direct" data-k="direct"></div>
         <div class="f"><label for="i-seats">Seat licences <span class="tag">Not known</span></label><input type="text" inputmode="decimal" id="i-seats" data-k="seats"><small>ChatGPT Enterprise, Copilot, Cursor. Counted in the total, but LOOM can't meter them.</small></div>
-        <div class="f"><label for="i-growth">Growth in AI spend, a year <output data-o="growth"></output></label><input type="range" id="i-growth" data-k="growth" min="0" max="150" step="5"></div>
         <button class="link" id="reest" type="button">Clear typed amounts and use estimates</button>
       </details>
       <details><summary>More on LOOM's savings</summary>
@@ -251,6 +260,8 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
           <div class="f"><label for="i-ops">Cost of a procurement or IT person</label><input type="text" inputmode="decimal" id="i-ops" data-k="ops"></div>
         </div>
         <button class="link" id="goteam" type="button">Change the engineers and where they sit</button>
+        <div class="f"><label for="i-payUp">Pay and price rises, a year <output data-o="payUp"></output></label><input type="range" id="i-payUp" data-k="payUp" min="0" max="15" step="1"><small>On people and security, from year 2. Hosting and licence rise with AI use instead.</small></div>
+        <div class="f"><label for="i-addEng">Engineers added from year 2 <output data-o="addEng"></output></label><input type="range" id="i-addEng" data-k="addEng" min="0" max="5" step="1"><small>At the average cost of the team above. It starts at none, because adding people should be a decision.</small></div>
       </details>
     </div>
     <div>
@@ -259,7 +270,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <div class="figs">
         <div><div class="k">AI spend, a year</div><div class="v" data-v="total"></div><div class="s" data-v="totalNote"></div></div>
         <div><div class="k"><span data-v="saver"></span>, a year</div><div class="v" data-v="save"></div><div class="s"><span data-v="rate"></span> of the <span data-v="cov"></span> it covers</div></div>
-        <div><div class="k">Left after maintenance, a year</div><div class="v"><span class="slab" data-v="net"></span></div><div class="s">After <span data-v="run"></span> of maintenance<span data-v="yr1"></span></div></div>
+        <div><div class="k">Left over, year 1</div><div class="v"><span class="slab" data-v="net"></span></div><div class="s">After <span data-v="run"></span> of maintenance</div></div>
         <div><div class="k">Payback</div><div class="v" data-v="pay"></div><div class="s"><span data-v="once"></span>. <span data-v="otherPay"></span></div></div>
       </div>
       <p id="story"></p></div>
@@ -325,6 +336,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <div class="f"><label for="p-cdisc">Discount for promising <output data-o="cdisc"></output></label><input type="range" id="p-cdisc" data-k="cdisc" min="0" max="30" step="1"><small>An example, not an offer from any vendor.</small></div>
       <div class="f"><label for="p-actual">We actually use <output data-o="actual"></output></label><input type="range" id="p-actual" data-k="actual" min="40" max="140" step="5"><small>Of our forecast.</small></div>
     </div><div><p id="commit-story" style="font-size:18px"></p><div id="c-commit"></div></div></div>
+    <p style="margin:16px 0 0"><b>Check our Google commitment first.</b> If Claude counts towards one, spending less on Claude could leave SQ short of it and still paying. Find out what's left on it before counting savings as cash.</p>
   </div>
 
   <div class="sec"><div class="hd"><h3>What we ask vendors for</h3></div>
@@ -442,12 +454,20 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   <p class="lede">Set limits in GCP now, because it costs little and helps straight away. Then build LOOM's first version, designed to grow to every provider.</p>
   <div class="sec key"><div class="hd"><h3>Three options side by side</h3><p><span data-v="teamAt"></span> <a href="#numbers" data-jump="team">Change where they sit</a> and every cost here updates.</p></div>
     <div class="scroll"><table class="stk" id="opt-tbl"></table></div>
+    <p style="margin:14px 0 0">Yearly figures show year 1, and compare each option with today. Once GCP limits are on, LOOM would add less, because limits will already have won some of the savings.</p>
     <div class="f" style="max-width:520px;margin:20px 0 6px"><label for="i-gwin" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin" data-k="gcpWin" min="0" max="100" step="5"></div>
     <p id="gcp-match" style="margin:14px 0 6px;font-size:18px"></p>
     <p class="sub"><span data-v="gcpt"></span></p>
       <p class="sub" style="margin:10px 0 0">The highlighted column is the version chosen on <a href="#numbers">Try the numbers</a>, where you can change any figure.</p></div>
   <div class="ch"><div class="hd"><h4>Left after maintenance, every year</h4><p class="cap">Savings minus maintenance.</p></div><div id="c-opts"></div></div>
-  <div class="ch"><div class="hd"><h4>What has to be true for the full scope</h4><p class="cap">Total model spend a year, at the savings rate you chose.</p></div><div id="c-need"></div><p id="need-story" style="margin-top:12px"></p></div>
+  <div class="ch" id="years"><div class="hd"><h4>Year by year, as AI spend grows</h4><p class="cap"><span data-v="optName"></span>: what it saves, what it costs and what's left. The build is paid before year 1.</p></div>
+    <div class="seg" role="group" aria-label="How fast AI spend grows"><button type="button" data-seg="growth:0">Spend stays flat</button><button type="button" data-seg="growth:10">Grows 10% a year</button><button type="button" data-seg="growth:25">Grows 25% a year</button></div>
+    <div id="c-years"></div>
+    <p id="yr-story" style="font-size:18px;margin:18px 0 4px"></p>
+    <p class="sub" style="margin:0 0 20px"><span id="yr-how"></span> <a href="#numbers" data-jump="growbox">Change these</a></p>
+    <div class="figs" id="yr-bill"></div>
+    <p class="sub" style="margin:12px 0 0">Savings are against what we'd otherwise spend. If AI use grows, the bill can still go up.</p>
+    <p id="need-story" style="margin:16px 0 0"></p></div>
   <div class="sec"><div class="hd"><h3>Five engineers is a small team for nights and weekends</h3></div><p>That's our estimate for the full scope. Each would be on call about one week in five. One published guide calls <a href="https://leaddev.com/technical-direction/why-call-pain-sociotechnical-problem">five the bare minimum</a>, and Google plans for <a href="https://sre.google/sre-book/being-on-call/">eight in one place</a>, with two people on call. Extra on-call pay isn't in our figures. The first version has nobody on call, so tech should confirm that tools can go straight to GCP if it stops.</p></div>
   <div class="folds">
   <details class="fold"><summary><span><b>Where the costs come from</b><small>Our own estimates, line by line, for tech to correct</small></span></summary>
@@ -498,6 +518,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <li><b>Model prices:</b> <a href="https://cloud.google.com/model-garden/partner-models/pricing">Google's price list for Claude</a> and <a href="https://developers.openai.com/api/docs/pricing">OpenAI's price list</a>, both checked on 22 December 2026.</li>
       <li><b>Build and maintenance costs, tier sizes and the tier split:</b> our own estimates. They leave out a chat page of our own, and bringing in usage data from the vendors' apps.</li>
       <li><b>GCP limits:</b> mostly a settings change. We start from three weeks to agree limits with each team and switch them on, then half a day a week, and from a quarter of the saving LOOM would make on the same spend. Nobody has measured it. <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps">Google's spend caps</a> work by project and by month, and its guide doesn't say whether Claude counts towards them. <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/quotas">Claude's own limits</a> are per minute, for each model family.</li>
+      <li><b>Pay and price rises:</b> we use 5% a year on people and security. Surveys expect 2027 pay budgets to rise by about <a href="https://www.mercer.com/en-us/about/newsroom/us-employers-stick-with-moderate-pay-increases-for-2027/">3.5% in the US</a> and <a href="https://worldatwork.org/publications/workspan-daily/worldatwork-employers-2027-pay-budget-projections-point-to-stability">9.2% in India</a>. With London at the US rate, our team's mix comes to about 4.4%, which we round up. Hosting and licence rise in step with AI use, which is our assumption.</li>
       <li><b>Cost of an engineer:</b> $300K in the US is our placeholder. $220K in London starts from <a href="https://www.levels.fyi/t/software-engineer/levels/senior/locations/london-gbr">reported senior pay</a> of about £135K, plus overheads. $100K in India is near the top of published guides, which run from <a href="https://msna.co.in/gcc/cost-to-set-up-a-gcc-in-india/">$25K</a> to <a href="https://jumpgrowth.com/blog/gcc-india-vs-onshore-development-costs/">$105K</a>.</li>
       <li><b>The team:</b> five engineers for the full scope, two in the US, one in London and two in India, is our assumption. The first version has two, one in the US and one in India. If we realign people, we still count their full cost.</li>
       <li><b>Hiring:</b> 20% of a year's cost for each new engineer. <a href="https://www.secondtalent.com/resources/direct-hire-placement-fees/">Recruiters most often charge 20% of first-year salary</a>, and we apply it to the full cost with overheads. HR should replace it.</li>
@@ -522,7 +543,7 @@ var OPTS=[
 var SITES=[{k:'us',n:'the US',h:'eng',b:'bUs',r:'eng'},{k:'ldn',n:'London',h:'ldn',b:'bLdn',r:'engL'},{k:'ind',n:'India',h:'ind',b:'bInd',r:'engI'}];
 function fresh(){return {
   v:5,
-  gcp:2000000,direct:0,openai:null,google:null,other:null,seats:0,scen:'avg',growth:0,ramp:0,
+  gcp:2000000,direct:0,openai:null,google:null,other:null,seats:0,scen:'avg',growth:0,ramp:0,payUp:5,addEng:0,           /* pay and price rises, % a year, and engineers added from year 2 */
   regional:0,older:0,batch:0,disc:0,
   capcut:0,lighter:10,lightPrice:50,countAll:false,gcpWin:25,
   opt:'full',eng:300000,engL:220000,engI:100000,ops:180000,
@@ -606,15 +627,22 @@ function optCalc(s,k){
   if(k==='gcp'){var w=s.gcpWin/100;l.capcut*=w;l.lighter*=w;l.loom*=w}
   var save=l.loom+(s.countAll?l.procCov:0);
   var r={k:k,n:o.n,covers:o.covers,sp:sp,cov:cov,build:c.build,hire:c.hire,hireIf:c.hireIf,hires:c.hires,once:c.build+c.hire,run:c.run,t:c.t,l:l,save:save,net:save-c.run,rate:cov>0?save/cov:0,be:cov>0?c.run/cov:Infinity};
+  /* what moves the yearly cost: people and security with pay and prices, hosting and licence with AI use, and any engineers added from year 2 */
+  var ob=s.O[k];r.use=ob.host+ob.lic;r.fix=c.run-r.use;r.up=s.payUp;r.add=k==='gcp'?0:s.addEng*(c.t.people>0?c.t.eng/c.t.people:s.eng);r.addHire=s.src==='hire'?r.add*s.hirePct/100:0;
   r.pay=payback(r,s.growth,s.ramp);
-  r.payRe=payback({once:c.build,save:save,run:c.run},s.growth,s.ramp);
-  r.payHi=payback({once:c.build+c.hireIf,save:save,run:c.run},s.growth,s.ramp);
+  r.payRe=payback(like(r,{once:c.build,addHire:0}),s.growth,s.ramp);
+  r.payHi=payback(like(r,{once:c.build+c.hireIf,addHire:r.add*s.hirePct/100}),s.growth,s.ramp);
   r.beSpend=r.rate>0?c.run/r.rate:Infinity;
   r.yrSpend=r.rate>0?(c.run+r.once)/(r.rate*(12-s.ramp/2)/12):Infinity;
   return r;
 }
-/* one month's net: savings grow with AI spend once a year and build up evenly over the first `ramp` months; the running cost stays flat */
-function monthNet(o,g,i,ramp){var f=ramp>0&&i<=ramp?(i-0.5)/ramp:1;return (o.save*Math.pow(1+g/100,Math.floor((i-1)/12))*f-o.run)/12}
+function like(o,x){var c={},k;for(k in o)c[k]=o[k];for(k in x)c[k]=x[k];return c}
+/* the cost of year y, counting from 0. The first year is the cost shown everywhere; hiring for added people is paid in the year they start */
+function runIn(o,y,g){var p=Math.pow(1+o.up/100,y);return o.fix*p+o.use*Math.pow(1+g/100,y)+(y>0?o.add*p:0)+(y===1?o.addHire*p:0)}
+/* one month's net: savings grow with AI spend once a year and build up evenly over the first `ramp` months */
+function monthNet(o,g,i,ramp){var f=ramp>0&&i<=ramp?(i-0.5)/ramp:1,y=Math.floor((i-1)/12);return (o.save*Math.pow(1+g/100,y)*f-runIn(o,y,g))/12}
+/* one year: the bill it covers, what it saves, what it costs and what is left. Same rules as the monthly line */
+function yearOf(o,g,y,ramp){var n=0,i,w=Math.pow(1+g/100,y);for(i=1;i<=12;i++)n+=ramp>0&&y===0&&i<=ramp?(i-0.5)/ramp:1;var v=o.save*w*n/12,p=Math.pow(1+o.up/100,y),c=runIn(o,y,g);return {bill:o.cov*w,save:v,run:c,use:o.use*w,ppl:o.fix*p,add:y>0?(o.add+(y===1?o.addHire:0))*p:0,left:v-c}}
 function cumAt(o,g,m,ramp){var t=-o.once;for(var i=1;i<=m;i++)t+=monthNet(o,g,i,ramp);return t}
 function payback(o,g,ramp){                                /* months after launch, or Infinity */
   var t=-o.once;if(t>=0&&monthNet(o,g,1,ramp)>=0)return 0;
@@ -667,7 +695,8 @@ function money(n){
 function signed(n){return (n>0.5?'+':'')+money(n)}
 function pct(x,d){return isFinite(x)?trim0(fix(x*100,d==null?(Math.abs(x)<0.02-1e-9?2:1):d))+'%':'n/a'}
 function num(n){return Math.round(n).toLocaleString('en-US')}
-function mo(m){if(!isFinite(m))return 'None';if(m<1)return 'Under a month';var r=Math.round(m*(1+1e-12));if(m>=60)return trim0(fix(m/12,1))+' years';return r+(r===1?' month':' months')}
+function wee(m){return m*(1+1e-12)<1}
+function mo(m){if(!isFinite(m))return 'None';m*=1+1e-12;if(m<1)return 'Under a month';var r=Math.round(m);if(m>=60)return trim0(fix(m/12,1))+' years';return r+(r===1?' month':' months')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function parseNum(t){var m=String(t).replace(/[$,%\s]/g,'').match(/^(\d*\.?\d+|\d+\.)([kKmM])?$/);if(!m)return NaN;return parseFloat(m[1])*(m[2]?(m[2].toLowerCase()==='k'?1e3:1e6):1)}
 function showNum(v){return (Math.round(v*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})}
@@ -706,6 +735,12 @@ function matchText(){
   if(y==null||a.net<g.net||y>=100)return '';
   return 'If limits won about <b>'+Math.round(y)+'%</b> of LOOM’s saving, they’d return as much as the first version'+(g.run<a.run*0.5?', for far less money':'')+'.';
 }
+/* do the yearly figures change after the first year? */
+function moves(c){return S.growth>0||(c.up>0&&c.fix>0)||c.add>0}
+function growText(){
+  var c=C.c,who=S.opt==='gcp'?'limits cost ':'LOOM costs ',f=function(g){var v=yearOf(c,g,2,S.ramp).left;return v>=0?money(v)+' is left in year 3':who+money(-v)+' more than '+(S.opt==='gcp'?'they save':'it saves')+' in year 3'};
+  return S.growth>0?'With AI spend growing '+S.growth+'% a year, '+f(S.growth)+'.':'If AI spend stays flat, '+f(0)+'. If it grows 25% a year, '+f(25)+'.';
+}
 function gcpText(){
   var g=C.o.gcp,a=C.o.first,f=C.o.full,base=g.l.base,need=function(o){return base>0?(o.net+g.run-(S.countAll?g.l.procCov:0))/base*100:null},x=need(f),s='';
   if(g.net>f.net)s+=' <b>On these settings, limits alone return more than the full scope.</b>';
@@ -728,7 +763,7 @@ function compute(){
   C.sp=spend(S);C.o={};OPTS.forEach(function(q){C.o[q.k]=optCalc(S,q.k)});C.c=C.o[S.opt];C.t=tierCalc(S);
   var c=C.c,sp=C.sp,t=C.t,est=sp.total-sp.known;
   return {head:headText(),known:money(sp.known),total:money(sp.total),model:money(sp.model),
-    gcpTag:S.gcp===2000000?'From SQ':'You typed this',saver:S.opt==='gcp'?'GCP limits save':'LOOM saves',yr1:S.growth>0?', in year one':'',
+    gcpTag:S.gcp===2000000?'From SQ':'You typed this',saver:S.opt==='gcp'?'GCP limits save':'LOOM saves',yr1:moves(c)?', in year 1':'',grow:growText(),
     basis:(typed(S)===BASE?'These are working estimates. Only the Claude bill through GCP and the headcount came from SQ.':'These use numbers typed in on Try the numbers. Anything striped is still an estimate.')+' We assume '+engs(c.t.people)+(c.t.people>0&&c.t.people<0.4999?',':'')+' for '+(S.opt==='gcp'?'GCP limits':'the '+runName())+(c.t.people>0?', in '+keptIn(S.opt):'')+'.',
     teamAt:C.o.full.t.people===0?'LOOM is costed as built in '+builtIn()+', with nobody to maintain it.':same('full')?'Engineers are costed in '+builtIn()+'.':'Engineers are costed as building in '+builtIn()+', and maintaining the full scope in '+keptIn('full')+'.',
     bothPay:bothPay(c),otherPay:otherPay(c)?otherPay(c)+'.':'',once:c.hire>0.5?money(c.once)+' to build and hire':money(c.build)+' to build',runFor:S.opt==='gcp'?'GCP limits only':c.n.charAt(0).toLowerCase()+c.n.slice(1),
@@ -737,7 +772,7 @@ function compute(){
     totLab:est>0.5?'Likely total':'Total',
     totalNote:est>0.5?money(est)+' of it is an estimate':(sp.known>0?'All from numbers typed in':''),
     people:num(S.people),perHead:S.people>0?'$'+num(sp.total/12/S.people):'n/a',
-    net:signed(c.net),pay:c.pay<1?'<1 month':mo(c.pay),build:money(c.build),run:money(c.run),save:money(c.save),rate:pct(c.rate),cov:money(c.cov),optName:c.n,
+    net:signed(c.net),pay:wee(c.pay)?'<1 month':mo(c.pay),build:money(c.build),run:money(c.run),save:money(c.save),rate:pct(c.rate),cov:money(c.cov),optName:c.n,
     one:money(sp.model*0.01),tenth:money(sp.model*0.05),discWorth:money(sp.model*S.pdisc/100),
     ceil:money(t.ceil),tPeople:money(t.people),tShare:S.peopleShare+'% of '+money(sp.model)+' in model spend',tUse:pct(t.use,0),tUseGcp:pct(t.useGcp,0),tHead:'$'+num(t.perHead),tCap:'$'+num(t.avgCap)};
 }
@@ -802,7 +837,7 @@ function rNumbers(){
   $('c-lev').innerHTML='<div class="sub"><b>From '+(isG?'GCP limits':'LOOM')+'</b></div>'+lv('lighter','Cheaper models')+lv('capcut','Weekly caps')+barRow(who+' maintenance',isG?'':c.n,c.run,lm,'r',money(-c.run))+
     '<div class="sub" style="margin-top:8px"><b>Without LOOM</b> ('+(!S.countAll?'not counted':l.procCov<l.proc-0.5?money(l.procCov)+' of it counted':'counted')+' in '+who+' payback)</div>'+lv('disc','Vendor discount')+lv('regional','Global prices')+lv('older','Newer Opus')+lv('batch','Batch prices')+
     '<div class="sub" style="margin-top:8px"><b>What’s left for SQ</b></div>'+barRow('Left after maintenance','',c.net,lm,c.net>=0?'':'r',signed(c.net));
-  $('story').innerHTML='LOOM’s '+c.n.toLowerCase().replace('gcp','GCP')+' covers <b>'+money(c.cov)+'</b> of spend and saves <b>'+money(c.save)+'</b> a year. '+(c.net>=0?'After '+money(c.run)+' of maintenance, SQ is <b>'+money(c.net)+'</b> a year better off'+(S.growth>0?' in year one':'')+(isFinite(c.pay)?', and the build'+(c.hire>0.5?' and hiring pay':' pays')+' back in <b>'+mo(c.pay).toLowerCase()+'</b>.':'.'):'Maintenance costs <b>'+money(c.run)+'</b>, so SQ is <b>'+money(-c.net)+'</b> a year worse off. It has to save '+pct(c.be)+' of that spend to cover its own cost.');
+  $('story').innerHTML='LOOM’s '+c.n.toLowerCase().replace('gcp','GCP')+' covers <b>'+money(c.cov)+'</b> of spend and saves <b>'+money(c.save)+'</b> a year. '+(c.net>=0?'After '+money(c.run)+' of maintenance, SQ is <b>'+money(c.net)+'</b> '+(moves(c)?'better off in year 1':'a year better off')+(isFinite(c.pay)?', and the build'+(c.hire>0.5?' and hiring pay':' pays')+' back in <b>'+mo(c.pay).toLowerCase()+'</b>.':'.'):'Maintenance costs <b>'+money(c.run)+'</b>, so SQ is <b>'+money(-c.net)+'</b> '+(moves(c)?'worse off in year 1':'a year worse off')+'. It has to save '+pct(c.be)+' of that spend to cover its own cost.');
   $('opt-what').textContent=WHAT[S.opt];
   $('hire-row').hidden=S.src!=='hire'||isG;
   var none=c.t.people===0,alt=otherPay(c),wd=alt.indexOf('No ')===0?alt+'.':'Payback would be '+alt.charAt(0).toLowerCase()+alt.slice(1)+'.';
@@ -820,7 +855,7 @@ function drawTeam(){
   if(own)rows.push({p:'you',net:c.net,build:c.build,hire:c.hire,run:c.run,pay:c.pay});
   $('new-n').textContent=k==='gcp'?'':engs(c.t.people);$('new-row').hidden=S.src!=='hire'||k==='gcp';
   var mx=Math.max.apply(null,rows.map(function(o){return Math.abs(o.net)}).concat([1]));
-  var tw=W('c-team'),nar=tw<640,sc=nar?0.72:Math.min(0.55,(tw-224-250)/(tw-224)),bk=function(o){return isFinite(o.pay)?', back in '+(o.pay<1?'under a month':mo(o.pay)):', no payback'};
+  var tw=W('c-team'),nar=tw<640,sc=nar?0.72:Math.min(0.55,(tw-224-250)/(tw-224)),bk=function(o){return isFinite(o.pay)?', back in '+(wee(o.pay)?'under a month':mo(o.pay)):', no payback'};
   $('c-team').innerHTML=rows.map(function(o){var on=o.p==='you'||(!own&&o.p===bi);return '<div class="'+(on?'on':'')+'">'+barRow((o.p==='you'?'Your choice':PLACE[o.p]),'Build '+money(o.build)+(o.hire>0.5?', hire '+money(o.hire):'')+', maintenance '+money(o.run)+(nar?bk(o):''),o.net,mx,o.net<0?'r':on?'':'d',signed(o.net)+(nar?'':bk(o)),sc)+'</div>'}).join('');
   /* weekday cover */
   var cv=cover(S,k),id='c-cover',w=W(id),lw=w<520?64:90,X=function(t){return lw+(w-lw-4)*t/24},s='';
@@ -843,7 +878,7 @@ function drawCum(){
   s+='<defs><clipPath id="cp1"><rect x="0" y="0" width="'+w+'" height="'+z+'"/></clipPath><clipPath id="cp2"><rect x="0" y="'+z+'" width="'+w+'" height="'+(h-z)+'"/></clipPath></defs><path d="'+area+'" fill="var(--good2)" clip-path="url(#cp1)"/><path d="'+area+'" fill="var(--bad2)" clip-path="url(#cp2)"/>';
   s+=L(lp,z,w-rp,z,'stroke="var(--ink)" stroke-width="1.5"')+'<path d="'+line+'" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/>';
   var up=p[N]>=p[0],near=isFinite(c.pay)&&c.pay<=N&&c.pay>0&&X(c.pay)-X(0)<170&&Y(p[0])-Y(0)<44;
-  var c0=money(c.once)+(c.hire>0.5?' to build and hire':' to build'),bk=c.pay<1?'&lt;1 month':mo(c.pay),clash=isFinite(c.pay)&&c.pay<=N&&up&&X(c.pay)>X(N)-160&&z-Y(p[N])<18;
+  var c0=money(c.once)+(c.hire>0.5?' to build and hire':' to build'),bk=wee(c.pay)?'&lt;1 month':mo(c.pay),clash=isFinite(c.pay)&&c.pay<=N&&up&&X(c.pay)>X(N)-160&&z-Y(p[N])<18;
   s+='<circle cx="'+X(0)+'" cy="'+Y(p[0])+'" r="5" fill="var(--blue)"/>'+T(X(0)+12,Y(p[0])+(up?20:-10),(near&&X(0)+12+(c0+', back in '+bk).length*7.5>w?'Back in '+bk:c0+(near?', back in '+bk:'')),'b');
   s+='<circle cx="'+X(N)+'" cy="'+Y(p[N])+'" r="5" fill="var(--blue)"/>'+T(X(N),Y(p[N])+(clash?-30:up?-12:22),signed(p[N])+' after '+S.years+(S.years===1?' year':' years'),'b','end');
   if(isFinite(c.pay)&&c.pay<=N&&c.pay>0){var px=X(c.pay),pt='Pays back: '+mo(c.pay).toLowerCase(),pw=pt.length*7.5;s+='<circle cx="'+px+'" cy="'+z+'" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/>'+(near?'':px+12+pw<=w-4?T(px+12,z+20,pt,'b'):px-12-pw>=4?T(px-12,z-12,pt,'b','end'):T(Math.max(pw/2,Math.min(w-pw/2,px)),z+(z>h-bp-34?-16:26),pt,'b','middle'))}
@@ -860,7 +895,7 @@ function drawHeat(){
   if(near<0&&c.rate>0){rows.push(c.rate);rows.sort(function(a,b){return a-b});near=rows.indexOf(c.rate)}
   var guess=full&&EST.some(function(k){return isEst(k)&&C.sp[k]>0.5}),who=isG?'limits save':'LOOM saves';
   var h='<div class="ax"></div><div class="ax top">If we spend this much on '+(full?'AI':'Claude through GCP')+' a year</div><div class="h rl ax">and '+who+'</div>'+cols.map(function(v,i){return '<div class="h'+(i===2?' me':'')+'">'+money(v)+(i===2?'<small>'+(guess?'our estimate':'today')+'</small>':'')+'</div>'}).join('');
-  rows.forEach(function(r,n){h+='<div class="h rl'+(n===near?' me':'')+'">'+pct(r)+' of it</div>'+cols.map(function(v,i){var p=payback({once:c.once,run:c.run,save:v*r},S.growth,S.ramp),t=Math.round(p*(1+1e-12)),k=!isFinite(p)?'h0':t<=12?'h3':t<=24?'h2':'h1';return '<div class="'+k+(i===2&&n===near?' on':'')+'">'+(isFinite(p)?(p<0.95?'<1':p>=120?'120+':t):'No')+'</div>'}).join('')});
+  rows.forEach(function(r,n){h+='<div class="h rl'+(n===near?' me':'')+'">'+pct(r)+' of it</div>'+cols.map(function(v,i){var p=payback(like(c,{save:v*r}),S.growth,S.ramp),t=Math.round(p*(1+1e-12)),k=!isFinite(p)?'h0':t<=12?'h3':t<=24?'h2':'h1';return '<div class="'+k+(i===2&&n===near?' on':'')+'">'+(isFinite(p)?(p<0.95?'<1':p>=120?'120+':t):'No')+'</div>'}).join('')});
   $('c-heat').innerHTML=h;
   $('heat-story').innerHTML=c.rate>0?'<b>The outlined box:</b> we spend '+money(cv)+' a year and '+who+' '+pct(c.rate)+' of it, which is <b>'+money(c.save)+'</b>. '+(isFinite(c.pay)?'That pays back in <b>'+mo(c.pay).toLowerCase()+'</b>.':'That doesn’t pay back.'):'Nothing is saved at these settings, so no box is outlined.';
 }
@@ -972,7 +1007,7 @@ function rOptions(){
   K.forEach(function(o,i){var y=i*step+(lw?8:26),a=X(Math.min(0,o.net)),b=X(Math.max(0,o.net));s+=(lw?T(0,y+20,o.n,o.k===S.opt?'b':''):T(0,y-7,o.n,o.k===S.opt?'b':''))+'<rect x="'+a.toFixed(1)+'" y="'+y+'" width="'+Math.max(2,b-a).toFixed(1)+'" height="30" rx="4" fill="var(--'+(o.net>=0?'blue':'bad')+')"/>'+(o.net>=0?T(b+8,y+20,signed(o.net),'b n'):T(a-8,y+20,signed(o.net),'b n','end'))});
   s+=lw||lo<0?L(X(0),0,X(0),h,'stroke="var(--ink)" stroke-width="1.5"'):K.map(function(o,i){return L(X(0),i*step+22,X(0),i*step+60,'stroke="var(--ink)" stroke-width="1.5"')}).join('');
   $(id).innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Left after maintenance every year, for each option">'+s+'</svg>';
-  drawNeed();
+  drawYears();
   var sum=function(j){return BUILD.reduce(function(a,b){return a+b[j]},0)};
   $('b-rows').innerHTML=BUILD.map(function(b){return '<tr><td>'+b[0]+'</td><td class="r n">'+b[1]+'</td><td class="r n">'+b[2]+'</td></tr>'}).join('')+'<tr><td><b>Total weeks</b></td><td class="r n"><b>'+sum(1)+'</b></td><td class="r n"><b>'+sum(2)+'</b></td></tr>'+(S.O.first.weeks!==sum(1)||S.O.full.weeks!==sum(2)?'<tr><td><b>Weeks you typed in</b></td><td class="r n"><b>'+showNum(S.O.first.weeks)+'</b></td><td class="r n"><b>'+showNum(S.O.full.weeks)+'</b></td></tr>':'')+(C.o.full.t.slow>1?'<tr><td>Extra weeks for a split team</td><td class="r n">'+showNum(S.O.first.weeks*S.slow/100)+'</td><td class="r n">'+showNum(S.O.full.weeks*S.slow/100)+'</td></tr>':'')+'<tr><td><b>Cost, with the security review</b></td><td class="r n"><b>'+money(C.o.first.build)+'</b></td><td class="r n"><b>'+money(C.o.full.build)+'</b></td></tr><tr><td>Hiring, only if we hire</td><td class="r n">'+money(C.o.first.hireIf)+'</td><td class="r n">'+money(C.o.full.hireIf)+'</td></tr>';
   var f=S.O.first,u=S.O.full,p=function(n,r){return trim0(fix(n,2))+' ('+money(n*r)+')'},e=function(o){var t=teamCost(S,o);return trim0(fix(t.people,2))+' ('+money(t.eng)+')'};
@@ -982,14 +1017,19 @@ function rOptions(){
     ['Anthropic’s own gateway','Already caps each person by day, week or month','Claude only: Claude Code and the Claude desktop app','To confirm'],
     ['OpenRouter','Quick to connect to many models','Prompts pass through another company. '+(fs>0?'Its fee equals '+pct(fee/fs,0)+' of what LOOM saves':'It adds a fee'),'<b>'+money(fee)+'</b>']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td data-l="For">'+r[1]+'</td><td data-l="Against">'+r[2]+'</td><td class="r n" data-l="Fee a year">'+r[3]+'</td></tr>'}).join('');
 }
-function drawNeed(){
-  var id='c-need',o=C.o.full,w=W(id),be=o.beSpend,yr=o.yrSpend,kn=C.sp.known-C.sp.seats,to=C.sp.model;
-  if(!isFinite(be)){$(id).innerHTML='<p class="sub">Set a saving above 0% to see this.</p>';$('need-story').textContent='';return}
-  var hid=0,mx=Math.max(yr*1.35,to*1.25,1),X=function(v){return Math.min(w,w*v/mx)},s='',mark=function(v,txt,top){var x=X(v),a=x<110?'start':x>w-150?'end':'middle';return L(x,top?30:86,x,top?44:100,'stroke="var(--ink)" stroke-width="2"')+T(x,top?20:118,txt,'b',a)};
-  [[0,be,'var(--bad2)','Costs more than it saves'],[be,yr,'var(--blue2)','Pays back after a year'],[yr,mx,'var(--good2)','Within a year']].forEach(function(b){var a=X(b[0]),z=X(b[1]);s+='<rect x="'+a+'" y="44" width="'+Math.max(0,z-a-2)+'" height="42" rx="4" fill="'+b[2]+'"/>'+(z-a>b[3].length*7.6+12?T((a+z)/2,70,b[3],'','middle'):(hid=1,''))});
-  s+=mark(kn,'Known: '+money(kn),1)+(to-kn>0.5?mark(to,'With estimates: '+money(to),0):'');
-  $(id).innerHTML='<svg width="'+w+'" height="126" viewBox="0 0 '+w+' 126" role="img" aria-label="Spend needed for the full scope to pay back">'+s+'</svg>'+(hid?'<div class="keys"><span><i class="h0"></i>Costs more than it saves</span><span><i class="h2"></i>Pays back after a year</span><span><i class="h3"></i>Within a year</span></div>':'');
-  $('need-story').innerHTML='The full scope covers its maintenance once spend passes <b>'+money(be)+'</b> a year, and pays back within a year above <b>'+money(yr)+'</b>.';
+/* what the chosen version saves, costs and leaves in each of three years */
+function drawYears(){
+  var c=C.c,g=S.growth,Y=[0,1,2].map(function(y){return yearOf(c,g,y,S.ramp)}),mx=Math.max.apply(null,Y.map(function(q){return Math.max(q.save,q.run)}).concat([1])),H=170;
+  var px=function(v){return Math.max(v>0.5?2:0,v/mx*H).toFixed(1)},bit=function(k,v){return v>0.5?'<i class="'+k+'" style="height:'+px(v)+'px"></i>':''},isG=S.opt==='gcp',who=isG?'Limits':'LOOM';
+  $('c-years').innerHTML='<div class="yrs" role="img" aria-label="'+Y.map(function(q,y){return 'Year '+(y+1)+': saves '+money(q.save)+', costs '+money(q.run)+', leaves '+signed(q.left)}).join('. ')+'">'+Y.map(function(q,y){return '<div><b class="'+(q.left>=0?'good':'bad')+'">'+signed(q.left)+'</b><small>left</small><div class="pr"><div><span>'+money(q.save)+'</span>'+bit('s',q.save)+'</div><div><span>'+money(q.run)+'</span>'+bit('u',q.use)+bit('a',q.add)+bit('p',q.ppl)+'</div></div><small>Year '+(y+1)+'</small></div>'}).join('')+'</div>'+
+    '<div class="keys"><span><i class="s"></i>'+who+(isG?' save':' saves')+'</span>'+(c.use>0.5?'<span><i class="u"></i>Cost that rises with AI use: hosting, licence</span>':'')+'<span><i class="p"></i>Cost that rises with pay and prices: people, security</span>'+(c.add>0.5?'<span><i class="a"></i>Engineers added from year 2'+(c.addHire>0.5?', with hiring in year 2':'')+'</span>':'')+'</div>';
+  var a=Y[0].left,z=Y[2].left,hold=c.add<0.5&&c.up>0&&c.fix>0&&c.save>c.use?c.fix*c.up/100/(c.save-c.use):null,t='what’s left goes from <b>'+money(a)+'</b> in year 1 to <b>'+money(z)+'</b> in year 3';
+  $('yr-story').innerHTML=(g>0?'If AI spend grows '+g+'% a year, ':'If AI spend stays flat, ')+(Math.abs(z-a)<0.5?'what’s left stays at <b>'+money(a)+'</b> a year.':t+(g===0?(z<a?', because '+(c.up>0&&c.fix>0?'pay and prices rise'+(c.add>0?', and engineers are added':''):'engineers are added')+'.'+(hold!=null&&hold<1&&!S.ramp?' It holds steady if AI spend grows about '+pct(hold,0)+' a year.':''):'.'):(z>a?'. '+(isG?'Their':'LOOM’s')+' cost rises too, but the savings rise faster.':'. '+(isG?'Their':'LOOM’s')+' cost rises faster than the savings.')));
+  var who=isG?'limits':'LOOM',cell=function(k,v,s){return '<div><div class="k">'+k+'</div><div class="v">'+money(v)+'</div><div class="s">'+s+'</div></div>'};
+  $('yr-bill').innerHTML=cell('Year 1, without '+who,Y[0].bill,c.covers==='gcp'?'Bill for Claude on GCP':'AI bill for the year')+cell('Year 3, without '+who,Y[2].bill,g>0?'If spend grows '+g+'% a year':'If spend stays flat')+cell('Year 3, with '+who,Y[2].bill-Y[2].save,'Before '+(isG?'their':'LOOM’s')+' own cost');
+  $('yr-how').textContent=(c.use>0.5?'Hosting and licence rise in step with AI use. ':'')+'People and security rise '+S.payUp+'% a year.'+(c.add>0.5?' '+showNum(S.addEng)+(S.addEng===1?' engineer is':' engineers are')+' added from year 2.':'')+(g>0&&g!==10&&g!==25?' Growth is set to '+g+'%.':'')+' Growth rates are examples, not a forecast.';
+  var o=C.o.full;
+  $('need-story').innerHTML=isFinite(o.beSpend)?'In year 1, the full scope covers its maintenance once spend passes <b>'+money(o.beSpend)+'</b> a year. It pays back within a year above <b>'+money(o.yrSpend)+'</b>. Below the first figure, it costs more than it saves.':'With nothing saved, the full scope never covers its maintenance.';
 }
 /* ---------- plan ---------- */
 function rPlan(){
@@ -999,14 +1039,14 @@ function rPlan(){
     ['How much of LOOM’s saving could GCP limits win alone?',S.gcpWin+'%, our guess','Tech'],['Do Google’s spend caps count Claude?','Google’s guide doesn’t say','Google, tech'],
     ['Where will the engineers sit, and what do they cost there?',C.o.full.t.people>0&&same('full')?'Costed in '+builtIn():cap1(placed('full')),'Tech, HR, finance'],
     ['What does it cost to hire an engineer?',S.hirePct+'% of a year’s cost, our estimate','HR'],['Could an existing on-call team cover nights and weekends?',C.o.full.t.people>=5?'Assumed no. LOOM’s engineers take turns':'Assumed yes','Tech'],['If LOOM’s first version goes down, can tools go straight to GCP?','Assumed yes','Tech'],
-    ['How much spend is people, not in-house systems',S.peopleShare===100?'Not known, shown as 100%':S.peopleShare+'%','Finance, tech'],['Discounts and commitments we already have','Not known','Procurement, finance'],['Do we have Claude Enterprise, or only GCP?','Not known','IT, procurement'],['Whether our data must stay in one region','Not known','Legal, InfoSec'],['Can we enforce all five controls?','Assumed yes','InfoSec, IT'],['Is OpenRouter still an option, and at what fee?','Open','Tech, procurement']].map(function(r,i){return '<tr><td>'+(i<4?'<b>'+r[0]+'</b>':r[0])+'</td><td data-l="Today">'+r[1]+'</td><td data-l="Who">'+r[2]+'</td></tr>'}).join('');
+    ['How much spend is people, not in-house systems',S.peopleShare===100?'Not known, shown as 100%':S.peopleShare+'%','Finance, tech'],['How fast is our AI spend growing?',S.growth>0?S.growth+'% a year, typed in':'Shown as flat. A year of GCP bills would tell us','Finance'],['Discounts and commitments we already have','Not known','Procurement, finance'],['When does each AI contract renew, and how much notice must we give?','Not known','Procurement, every team'],['Does Claude count towards a Google Cloud commitment, and what’s left on it?','Not known','Finance, procurement'],['Do we have Claude Enterprise, or only GCP?','Not known','IT, procurement'],['Whether our data must stay in one region','Not known','Legal, InfoSec'],['Can we enforce all five controls?','Assumed yes','InfoSec, IT'],['Is OpenRouter still an option, and at what fee?','Open','Tech, procurement']].map(function(r,i){return '<tr><td>'+(i<4?'<b>'+r[0]+'</b>':r[0])+'</td><td data-l="Today">'+r[1]+'</td><td data-l="Who">'+r[2]+'</td></tr>'}).join('');
 }
 /* ---------- wiring ---------- */
 var DRAW={overview:rOverview,numbers:rNumbers,procurement:rProc,scorecard:rScore,tiers:rTiers,how:rHow,options:rOptions,plan:rPlan};
 function render(){
   var v=compute();
   all('[data-v]').forEach(function(e){e.textContent=v[e.dataset.v]});
-  all('[data-o]').forEach(function(e){var k=e.dataset.o;e.textContent=k==='ramp'?(S.ramp?S.ramp+(S.ramp===1?' month':' months'):'None'):S[k]+'%'});
+  all('[data-o]').forEach(function(e){var k=e.dataset.o;e.textContent=k==='addEng'?(S.addEng?String(S.addEng):'None'):k==='ramp'?(S.ramp?S.ramp+(S.ramp===1?' month':' months'):'None'):S[k]+'%'});
   all('[data-tag]').forEach(function(e){var k=e.dataset.tag;e.textContent=isEst(k)?'Estimate':'You typed this';e.className='tag'+(isEst(k)?'':' k')});
   all('[data-seg]').forEach(function(b){var p=b.dataset.seg.split(':');if(p[0]!=='bt'&&p[0]!=='rt')b.setAttribute('aria-pressed',String(S[p[0]])===p[1]?'true':'false')});
   DRAW[cur]();save();
@@ -1045,7 +1085,7 @@ function bind(){
     }
   });
   all('[data-s]').forEach(function(el){el.addEventListener('input',function(){var v=parseNum(el.value);if(isNaN(v)||v>1000){el.setAttribute('aria-invalid','true');return}el.removeAttribute('aria-invalid');S.share[+el.dataset.s]=v;render()});el.addEventListener('blur',function(){el.removeAttribute('aria-invalid');sync()})});
-  all('[data-seg]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.seg.split(':');if(p[0]==='bt')setBuild(S,p[1]);else if(p[0]==='rt')setRun(S,p[1]);else S[p[0]]=p[0]==='years'?+p[1]:p[1];render();sync(true)})});
+  all('[data-seg]').forEach(function(b){b.addEventListener('click',function(){var p=b.dataset.seg.split(':');if(p[0]==='bt')setBuild(S,p[1]);else if(p[0]==='rt')setRun(S,p[1]);else S[p[0]]=p[0]==='years'||p[0]==='growth'?+p[1]:p[1];render();sync(true)})});
   ['k-in','k-out'].forEach(function(id){$(id).addEventListener('input',rHow);$(id).addEventListener('blur',function(){var v=parseNum($(id).value);$(id).value=num(isNaN(v)?0:v);rHow()})});
   all('a[data-open]').forEach(function(a){a.addEventListener('click',function(){$(a.dataset.open).open=true})});
   all('a[data-jump]').forEach(function(a){a.addEventListener('click',function(){var t=a.dataset.jump;setTimeout(function(){$(t).scrollIntoView({block:'start'})},60)})});
@@ -1069,7 +1109,7 @@ function modeBtn(){var d=dark(),t=d?'Light mode':'Dark mode',b=$('mode');b.inner
 function summary(){
   var sp=C.sp,c=C.c,l=c.l,a=['LOOM numbers','','AI spend a year: '+money(sp.total)];
   ['gcp','direct','openai','google','other','seats'].forEach(function(k){if(sp[k]>0.5)a.push('- '+NAME[k]+': '+money(sp[k])+(isEst(k)?' (estimate)':''))});
-  a.push('','Version: '+c.n+', covering '+money(c.cov),'Saves a year: '+money(c.save)+' ('+pct(c.rate)+')','Costs: '+money(c.build)+' to build, '+(c.hire>0.5?money(c.hire)+' to hire, ':'')+money(c.run)+' a year to maintain','Team: '+engs(c.t.people)+', '+placed(S.opt)+(S.opt==='gcp'||c.t.people===0?'':S.src==='hire'?', '+hiredText(c):', moved from other teams'),'Left after maintenance, a year: '+signed(c.net),'Payback: '+mo(c.pay)+(otherPay(c)?', if we '+(S.src==='hire'?'hire':'realign people')+'. '+otherPay(c)+'.':''),'','Savings that don’t need LOOM: '+money(l.proc)+(S.countAll?(l.procCov<l.proc-0.5?' ('+money(l.procCov)+' of it counted above)':' (counted above)'):' (not counted above)'),'Settings: '+S.lighter+'% of work moved to a model at '+S.lightPrice+'% of the price, '+S.capcut+'% stopped by caps, '+S.disc+'% extra discount, '+S.growth+'% growth a year'+(S.ramp?', savings build up over '+S.ramp+' months':''));
+  a.push('','Version: '+c.n+', covering '+money(c.cov),'Saves a year: '+money(c.save)+' ('+pct(c.rate)+')','Costs: '+money(c.build)+' to build, '+(c.hire>0.5?money(c.hire)+' to hire, ':'')+money(c.run)+' a year to maintain','Team: '+engs(c.t.people)+', '+placed(S.opt)+(S.opt==='gcp'||c.t.people===0?'':S.src==='hire'?', '+hiredText(c):', moved from other teams'),'Left after maintenance, '+(moves(c)?'year 1':'a year')+': '+signed(c.net),'Left after maintenance, year 3: '+signed(yearOf(c,S.growth,2,S.ramp).left),'Payback: '+mo(c.pay)+(otherPay(c)?', if we '+(S.src==='hire'?'hire':'realign people')+'. '+otherPay(c)+'.':''),'','Savings that don’t need LOOM: '+money(l.proc)+(S.countAll?(l.procCov<l.proc-0.5?' ('+money(l.procCov)+' of it counted above)':' (counted above)'):' (not counted above)'),'Settings: '+S.lighter+'% of work moved to a model at '+S.lightPrice+'% of the price, '+S.capcut+'% stopped by caps, '+S.disc+'% extra discount, '+S.growth+'% growth in AI spend a year, '+S.payUp+'% pay and price rises a year'+(S.addEng?', '+S.addEng+(S.addEng===1?' engineer':' engineers')+' added from year 2':'')+(S.ramp?', savings build up over '+S.ramp+' months':''));
   return a.join('\n');
 }
 function route(){
@@ -1078,7 +1118,11 @@ function route(){
   all('#nav a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;if(on){a.setAttribute('aria-current','page');var n=$('nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.clientWidth/2}else a.removeAttribute('aria-current')});
   $('mini').hidden=h!=='numbers';render();sync(true);scrollTo(0,0);$('gq').classList.remove('go');if(h==='overview')playHero();
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* save only what a person changed, so an old or half-loaded copy never overwrites newer numbers */
+var kept='',mine=false;
+function save(){var j=JSON.stringify(S);if(j===kept)return;kept=j;mine=true;try{localStorage.setItem(KEY,j)}catch(e){}}
+/* numbers changed in another tab: follow them, unless this tab has its own changes */
+function follow(e){if(e.key!==KEY||!e.newValue||mine)return;var o=null;try{o=JSON.parse(e.newValue)}catch(x){}if(!o)return;adopt(o);kept=JSON.stringify(S);sync(true);render()}
 /* numbers saved before the five-person team: keep the bills and settings, start the team afresh */
 function lift(d){
   if(!d||(d.v!==3&&d.v!==4))return d;var c=JSON.parse(JSON.stringify(d));
@@ -1102,7 +1146,7 @@ function adopt(d){                                       /* saved numbers, check
   S=f;
 }
 var booted=false;
-function start(d){if(booted)return;booted=true;var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(KEY3))}catch(e){}adopt(d&&(d.v===5||d.v===4||d.v===3)?d:o);bind();buildScore();label();route()}
+function start(d){if(booted)return;booted=true;var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(KEY3))}catch(e){}adopt(d&&(d.v===5||d.v===4||d.v===3)?d:o);kept=JSON.stringify(S);addEventListener('storage',follow);bind();buildScore();label();route()}
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return S});
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||null);
