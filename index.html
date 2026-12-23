@@ -338,7 +338,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   <h2>How LOOM works</h2>
   <p class="lede">Every AI call goes through one door. LOOM checks who is asking, counts the credits, applies the cap, then passes the call to the vendor.</p>
   <div class="flow" style="margin-top:30px">
-    <div><div class="node"><b>People</b><span>Coding tools and assistants</span></div><div class="node"><b>In-house systems</b><span>Apps and automated jobs</span></div></div>
+    <div><div class="node"><b>People</b><span>Coding tools and desktop apps</span></div><div class="node"><b>In-house systems</b><span>Apps and automated jobs</span></div></div>
     <div class="c"><div class="node main"><b style="font-size:20px">LOOM</b><span>Holds the vendor keys. Knows who is calling. Counts credits. Stops at the weekly cap. Keeps the record.</span></div></div>
     <div><div class="node"><b>Claude through GCP</b><span>First version</span></div><div class="node"><b>OpenAI, Gemini and others</b><span>Full scope</span></div></div>
   </div>
@@ -347,11 +347,19 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
     <div class="scroll"><table class="stk"><thead><tr><th>Control</th><th>What it closes</th><th>Who sets it</th></tr></thead><tbody>
       <tr><td><b>Only LOOM holds vendor keys</b></td><td>Teams calling a vendor with their own key</td><td>Tech, InfoSec</td></tr>
       <tr><td><b>GCP models open to LOOM's project only</b></td><td>Other projects calling Claude directly</td><td>Cloud team</td></tr>
-      <tr><td><b>Laptops point coding tools at LOOM</b></td><td>A personal set-up that skips the cap</td><td>IT</td></tr>
+      <tr><td><b>Laptops point coding tools and the Claude desktop app at LOOM</b></td><td>A personal set-up that skips the cap</td><td>IT</td></tr>
       <tr><td><b>The network allows company accounts only</b></td><td>Personal Claude or ChatGPT accounts</td><td>InfoSec</td></tr>
       <tr><td><b>Bills matched to LOOM every month</b></td><td>Anything the other four miss</td><td>Procurement, finance</td></tr>
     </tbody></table></div>
-    <div class="box" style="margin-top:20px"><b>What LOOM can't see.</b> The Claude and ChatGPT web and desktop apps don't pass through a gateway. Those need the vendors' own limits, set to match our tiers.</div></div>
+  </div>
+  <div class="sec" id="cover"><h3>Which tools LOOM can cover</h3><p>LOOM can only stop what passes through it. The aim is to route as much as we can, and to replace or track the rest.</p>
+    <div class="scroll"><table class="stk"><thead><tr><th>Tool</th><th>Through LOOM?</th><th>How</th></tr></thead><tbody>
+      <tr><td><b>Our own systems, Claude Code and Codex</b></td><td><b class="good">Yes</b></td><td>We point them at LOOM's address.</td></tr>
+      <tr><td><b>Claude desktop app</b></td><td><b class="good">Yes</b></td><td>Anthropic has <a href="https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider">a set-up for a company's own gateway</a>. People who switch give up the Claude website, phone apps and voice mode.</td></tr>
+      <tr><td><b>ChatGPT desktop app</b></td><td><b>Partly</b></td><td>The Codex part <a href="https://learn.chatgpt.com/docs/enterprise/self-managed-overview">can be routed</a>. The chat part probably can't, and OpenAI should confirm.</td></tr>
+      <tr><td><b>claude.ai, chatgpt.com and the phone apps</b></td><td><b class="bad">No</b></td><td>Block them on work devices and offer a routed app instead. Or keep them on Enterprise plans, set limits with <a href="https://platform.claude.com/docs/en/manage-claude/spend-limits-api">Anthropic</a> and <a href="https://help.openai.com/en/articles/20001001-setting-usage-limits-for-custom-roles-in-chatgpt-enterprise">OpenAI</a>, and bring their usage data into LOOM.</td></tr>
+    </tbody></table></div>
+    <p class="sub" style="margin-top:12px">Our build estimate doesn't include a chat page of our own, or bringing in the vendors' usage data.</p></div>
   <div class="sec"><h3>Why one gateway</h3><div class="six">
     <div><h4>Cost control</h4><p>A cap for each person, and one place to see all the spend.</p></div><div><h4>Security</h4><p>Vendor keys stay in one place, and every call is tied to a person.</p></div><div><h4>Accountability</h4><p>Use by person, team and system, ready for reports and chargeback.</p></div>
     <div><h4>Freedom to switch</h4><p>Teams can change model or vendor without rewriting their code.</p></div><div><h4>Fair sharing</h4><p>When capacity is short, it is shared out instead of first come, first served.</p></div><div><h4>Faster start</h4><p>One connection to every approved model, with no new contract for each team.</p></div></div></div>
@@ -420,7 +428,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <li><b>From SQ:</b> about $2M a month on Claude through GCP, and 3,500 people. Neither is checked against a bill yet.</li>
       <li><b>Other providers:</b> estimated from the average company's split in <a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures' 2026 survey</a>: Anthropic 55%, OpenAI 31%, Google 9%, the rest 5%. It covers what US companies spend on calling models directly, not seat licences. Menlo is an investor in Anthropic and OpenRouter, so treat it with care. "Others small" assumes they add 25% to our Claude spend.</li>
       <li><b>Model prices:</b> <a href="https://cloud.google.com/model-garden/partner-models/pricing">Google's price list for Claude</a> and <a href="https://developers.openai.com/api/docs/pricing">OpenAI's price list</a>, both checked on 22 December 2026.</li>
-      <li><b>Build and run costs, tier sizes and the tier split:</b> our own estimates.</li>
+      <li><b>Build and run costs, tier sizes and the tier split:</b> our own estimates. They leave out a chat page of our own, and bringing in usage data from the vendors' apps.</li>
       <li><b>GCP limits:</b> we assume they win half of the saving LOOM would make on the same spend. Nobody has measured it.</li>
       <li><b>Cost of an engineer:</b> $300K in the US is our placeholder. $220K in London starts from <a href="https://www.levels.fyi/t/software-engineer/levels/senior/locations/london-gbr">reported senior pay</a> of about £135K, plus overheads. $100K in India is near the top of published guides, which run from <a href="https://msna.co.in/gcc/cost-to-set-up-a-gcc-in-india/">$25K</a> to <a href="https://jumpgrowth.com/blog/gcc-india-vs-onshore-development-costs/">$105K</a>.</li>
       <li><b>Teams in more than one place:</b> we add 25% to the build time, which is our guess.</li>
@@ -830,7 +838,7 @@ function rOptions(){
   $('r-rows').innerHTML=[['Engineers'+(keptIn('first')===keptIn('full')&&u.eng+u.ldn+u.ind>0?' in '+keptIn('full'):''),e(f),e(u)],['Procurement or IT person',p(f.ops,S.ops),p(u.ops,S.ops)],['Hosting',money(f.host),money(u.host)],['Licence',money(f.lic),money(u.lic)],['Security checks',money(f.sec),money(u.sec)],['<b>Total</b>','<b>'+money(C.o.first.run)+'</b>','<b>'+money(C.o.full.run)+'</b>']].map(function(r){return '<tr><td>'+r[0]+'</td><td class="r n">'+r[1]+'</td><td class="r n">'+r[2]+'</td></tr>'}).join('');
   var fee=orFee(S,C.sp.model),fs=C.o.full.save;
   $('routes').innerHTML=[['Run our own gateway','Works with every vendor, and our data stays inside','We patch and support it. LiteLLM, a common choice, had two security incidents in 2026','No fee, only the licence'],
-    ['Anthropic’s own gateway','Already caps each person by day, week or month','Claude only, and mainly for coding tools','To confirm'],
+    ['Anthropic’s own gateway','Already caps each person by day, week or month','Claude only: Claude Code and the Claude desktop app','To confirm'],
     ['OpenRouter','Quick to connect to many models','Prompts pass through another company. '+(fs>0?'Its fee equals '+pct(fee/fs,0)+' of what LOOM saves':'It adds a fee'),'<b>'+money(fee)+'</b>']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td data-l="For">'+r[1]+'</td><td data-l="Against">'+r[2]+'</td><td class="r n" data-l="Fee a year">'+r[3]+'</td></tr>'}).join('');
 }
 function drawNeed(){
@@ -846,6 +854,7 @@ function drawNeed(){
 function rPlan(){
   var sp=C.sp,q=function(k){return isEst(k)?money(sp[k])+' a year, estimated':money(sp[k])+' a year, typed in'};
   $('confirm').innerHTML=[['Claude through GCP: is the bill before or after a discount?',money(sp.gcp)+' a year','Finance'],['What we pay OpenAI, Google and others',money(sp.rest)+' a year'+(EST.some(isEst)?', estimated':''),'Finance, every team'],['What LOOM costs to build and run',money(C.o.full.build)+' and '+money(C.o.full.run)+' a year, full scope','Tech'],['Is there an on-call team to look after LOOM?','Assumed yes','Tech'],
+    ['Which apps can we route through LOOM, and which do we replace?','Claude desktop can. ChatGPT chat is unclear','Tech, IT, OpenAI'],
     ['How much of LOOM’s saving could GCP limits win alone?',S.gcpWin+'%, our guess','Tech'],
     ['Where will the engineers sit, and what do they cost there?',allUS()?'Costed in the US':'Built in '+builtIn()+', maintained in '+keptIn('full'),'Tech, HR, finance'],
     ['How much spend is people, not in-house systems',S.peopleShare===100?'Not known, shown as 100%':S.peopleShare+'%','Finance, tech'],['Discounts and commitments we already have','Not known','Procurement, finance'],['Do we have Claude Enterprise, or only GCP?','Not known','IT, procurement'],['Whether our data must stay in one region','Not known','Legal, InfoSec'],['Can we enforce all five controls?','Assumed yes','InfoSec, IT'],['Is OpenRouter still an option, and at what fee?','Open','Tech, procurement']].map(function(r,i){return '<tr><td>'+(i<4?'<b>'+r[0]+'</b>':r[0])+'</td><td data-l="Today">'+r[1]+'</td><td data-l="Who">'+r[2]+'</td></tr>'}).join('');
