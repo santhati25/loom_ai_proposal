@@ -106,7 +106,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
 <main class="w">
 <!-- OVERVIEW -->
 <section class="page" id="overview">
-  <h1>SQ spends at least <span data-v="known"></span> a year on AI. LOOM would manage and control it.</h1>
+  <h1><span data-v="head"></span> LOOM would manage and control all our AI spend.</h1>
   <p class="lede">LOOM is one gateway between our people and every AI model. It counts what each person uses, stops them at a weekly cap, and gives procurement the data to negotiate.</p>
   <div class="ch" style="margin-top:28px">
     <div class="stack" id="ov-stack" role="img" aria-label="AI spend a year by provider"></div>
@@ -130,7 +130,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   </div>
 
   <div class="sec"><h3>Which version of LOOM pays</h3><p data-v="pays"></p>
-    <div class="scroll"><table class="stk"><thead><tr><th></th><th>Covers</th><th class="r">Build, once</th><th class="r">Run, a year</th><th class="r">Net, a year</th><th class="r">Payback</th></tr></thead><tbody id="ov-opts"></tbody></table></div>
+    <div class="scroll"><table class="stk"><thead><tr><th></th><th>Covers</th><th class="r">Saves, a year</th><th class="r">Run, a year</th><th class="r">Net, a year</th><th class="r">Build, once</th><th class="r">Payback</th></tr></thead><tbody id="ov-opts"></tbody></table></div>
     <p class="sub" style="margin-top:12px">The full scope's build cost includes the first version, so the two don't add up. <span data-v="ovgcp"></span> <a href="#options">Compare all four options</a>.</p>
   </div>
 
@@ -161,6 +161,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
         <div class="seg" role="group" aria-label="How to estimate the other providers"><button type="button" data-seg="scen:known">Known only</button><button type="button" data-seg="scen:light">Others small</button><button type="button" data-seg="scen:avg">Average company</button></div>
         <p class="sub" id="scen-note"></p>
         <div class="f"><label for="i-lighter" class="q"><span>How much work moves to a cheaper model?</span> <output data-o="lighter"></output></label><input type="range" id="i-lighter" data-k="lighter" min="0" max="50" step="1"><small>This is where the saving comes from. 10% is our estimate.</small></div>
+        <div class="f" id="win-row" hidden><label for="i-gwin2" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin2" data-k="gcpWin" min="0" max="100" step="5"><small>Our guess. Limits can't cap a person or move work by themselves.</small></div>
       </div>
       <details id="bills"><summary>Type in our real bills</summary>
         <p class="sub" style="margin:0 0 12px">What we pay a month. 2.5M and 850K both work.</p>
@@ -203,12 +204,12 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <p class="msg" id="warn" role="status" hidden></p>
       <div class="figs" style="margin-top:0">
         <div><div class="k">AI spend, a year</div><div class="v" data-v="total"></div><div class="s" data-v="totalNote"></div></div>
-        <div><div class="k">LOOM saves, a year</div><div class="v" data-v="save"></div><div class="s"><span data-v="rate"></span> of the <span data-v="cov"></span> it covers</div></div>
+        <div><div class="k"><span data-v="saver"></span>, a year</div><div class="v" data-v="save"></div><div class="s"><span data-v="rate"></span> of the <span data-v="cov"></span> it covers</div></div>
         <div><div class="k">Net, a year</div><div class="v"><span class="slab" data-v="net"></span></div><div class="s">After <span data-v="run"></span> to run it<span data-v="yr1"></span></div></div>
         <div><div class="k">Payback</div><div class="v" data-v="pay"></div><div class="s">On <span data-v="build"></span> to build</div></div>
       </div>
       <p id="story"></p>
-      <div class="ch"><h4>When LOOM pays back</h4><p class="cap">Savings minus running cost, added up after paying for the build. <span data-v="ramp"></span></p>
+      <div class="ch"><h4>When it pays back</h4><p class="cap">Savings minus running cost, added up after paying for the build. <span data-v="ramp"></span></p>
         <div class="seg" role="group" aria-label="Years shown" style="max-width:360px"><button type="button" data-seg="years:1">1 year</button><button type="button" data-seg="years:2">2 years</button><button type="button" data-seg="years:3">3 years</button><button type="button" data-seg="years:5">5 years</button></div>
         <div id="c-cum"></div></div>
       <div class="ch" id="team"><h4>Where the team sits</h4><p class="cap">Engineers are most of what LOOM costs. Pick a place for each job and every page updates.</p>
@@ -367,7 +368,8 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
   <p class="lede">Set limits in GCP now, because it costs little and helps straight away. Then build LOOM's first version, designed to grow to every provider.</p>
   <div class="sec" style="margin-top:32px"><h3>Four options side by side</h3><p><span data-v="teamAt"></span> <a href="#numbers" data-jump="team">Change where they sit</a> and every cost here updates.</p>
     <div class="scroll"><table class="stk" id="opt-tbl"></table></div>
-    <p class="sub" style="margin-top:12px"><span data-v="gcpt"></span></p>
+    <div class="f" style="max-width:520px;margin:20px 0 6px"><label for="i-gwin" class="q"><span>How much of LOOM's saving could GCP limits win alone?</span> <output data-o="gcpWin"></output></label><input type="range" id="i-gwin" data-k="gcpWin" min="0" max="100" step="5"></div>
+    <p class="sub"><span data-v="gcpt"></span></p>
       <p class="sub" style="margin:10px 0 0">The highlighted column is the version chosen on <a href="#numbers">Try the numbers</a>, where you can change any figure.</p></div>
   <div class="ch"><h4>Net benefit, a year</h4><p class="cap">Savings minus running cost.</p><div id="c-opts"></div></div>
   <div class="ch"><h4>What has to be true for the full scope</h4><p class="cap">Total model spend a year, at the savings rate you chose.</p><div id="c-need"></div><p id="need-story" style="margin-top:12px"></p></div>
@@ -419,6 +421,7 @@ svg text{font-family:Manrope,system-ui,sans-serif;fill:var(--ink);font-size:13px
       <li><b>Other providers:</b> estimated from the average company's split in <a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures' 2026 survey</a>: Anthropic 55%, OpenAI 31%, Google 9%, the rest 5%. It covers what US companies spend on calling models directly, not seat licences. Menlo is an investor in Anthropic and OpenRouter, so treat it with care. "Others small" assumes they add 25% to our Claude spend.</li>
       <li><b>Model prices:</b> <a href="https://cloud.google.com/model-garden/partner-models/pricing">Google's price list for Claude</a> and <a href="https://developers.openai.com/api/docs/pricing">OpenAI's price list</a>, both checked on 22 December 2026.</li>
       <li><b>Build and run costs, tier sizes and the tier split:</b> our own estimates.</li>
+      <li><b>GCP limits:</b> we assume they win half of the saving LOOM would make on the same spend. Nobody has measured it.</li>
       <li><b>Cost of an engineer:</b> $300K in the US is our placeholder. $220K in London starts from <a href="https://www.levels.fyi/t/software-engineer/levels/senior/locations/london-gbr">reported senior pay</a> of about £135K, plus overheads. $100K in India is near the top of published guides, which run from <a href="https://msna.co.in/gcc/cost-to-set-up-a-gcc-in-india/">$25K</a> to <a href="https://jumpgrowth.com/blog/gcc-india-vs-onshore-development-costs/">$105K</a>.</li>
       <li><b>Teams in more than one place:</b> we add 25% to the build time, which is our guess.</li>
       <li><b>Payback:</b> counted from launch, not from the start of the build, and it starts from the best case of the full saving in the first month.</li>
@@ -444,7 +447,7 @@ function fresh(){return {
   v:3,
   gcp:2000000,direct:0,openai:null,google:null,other:null,seats:0,scen:'avg',growth:0,ramp:0,
   regional:0,older:0,batch:0,disc:0,
-  capcut:0,lighter:10,lightPrice:50,countAll:false,
+  capcut:0,lighter:10,lightPrice:50,countAll:false,gcpWin:50,
   opt:'full',eng:300000,engL:220000,engI:100000,ops:180000,
   bt:'us',rt:'us',bUs:3,bLdn:0,bInd:0,slow:25,
   O:{
@@ -518,6 +521,8 @@ function levers(s,sp,covers){
 function optCalc(s,k){
   var sp=spend(s),o=OPTS.filter(function(x){return x.k===k})[0],c=optCost(s,k),l=levers(s,sp,o.covers);
   var cov=o.covers==='gcp'?sp.gcp:sp.model;
+  l.base=l.loom;                                         /* what LOOM would save on the same spend */
+  if(k==='gcp'){var w=s.gcpWin/100;l.capcut*=w;l.lighter*=w;l.loom*=w}
   var save=l.loom+(s.countAll?l.procCov:0);
   var r={k:k,n:o.n,covers:o.covers,sp:sp,cov:cov,build:c.build,run:c.run,t:c.t,l:l,save:save,net:save-c.run,rate:cov>0?save/cov:0,be:cov>0?c.run/cov:Infinity};
   r.pay=payback(r,s.growth,s.ramp);
@@ -602,17 +607,28 @@ function paysText(){
   return s+'At these numbers, the first version returns more a year.';
 }
 function gcpText(){
-  var g=C.o.gcp,f=C.o.full,s=g.net>f.net&&g.net>0?'<b>On these settings, limits in GCP alone return the most: '+signed(g.net)+' a year.</b> ':'';
-  return s+(s?'That is generous, because it assumes they win the same ':'The GCP limits figure is generous, because it assumes they win the same ')+pct(g.rate)+' saving as LOOM. Limits cap a project, not a person, and moving work to a cheaper model would still be up to each team. If they did win it all, LOOM would add only the savings on other providers.';
+  var g=C.o.gcp,a=C.o.first,f=C.o.full,base=g.l.base,x=base>0?(f.net+g.run-(S.countAll?g.l.procCov:0))/base*100:null,s='';
+  if(g.net>f.net)s=' <b>On these settings, limits alone return more than the full scope.</b>';
+  else if(x!=null&&x<100)s=' The full scope returns more unless they win over '+Math.round(x)+'%.';
+  else if(x!=null)s=' The full scope returns more even if they win all of it.';
+  if(g.net>a.net&&a.net<f.net)s+=' The first version returns less than limits alone, because it costs more to run. It’s the step to the full scope.';
+  return 'We assume GCP limits win '+S.gcpWin+'% of the saving LOOM would make on the same spend. That’s our guess, for tech to confirm. Limits cap a project, not a person, and each team would still have to move its own work to a cheaper model.'+s;
 }
 var WHAT={gcp:'Spending limits set inside Google Cloud, not LOOM. Cheapest, and can start now.',first:'LOOM for Claude through GCP, with a weekly cap for each person.',full:'The same LOOM, for every vendor and our in-house systems.',own:'The full scope, with enough engineers of its own to cover nights and weekends.'};
-function ovText(){var g=C.o.gcp,m=Math.max(C.o.first.net,C.o.full.net);return g.net>0&&g.net>m?'Limits in GCP alone show more, '+signed(g.net)+' a year, but that is generous and they can’t cap a person.':''}
+/* the headline names only what we know: Claude through GCP until other bills are typed in */
+function headText(){
+  var sp=C.sp,kn=['gcp','direct','openai','google','other','seats'].filter(function(k){return sp[k]>0.5&&!isEst(k)});
+  if(!kn.length)return 'SQ doesn’t know its full AI spend yet.';
+  if(kn.length===1&&kn[0]==='gcp')return 'SQ spends '+money(sp.gcp)+' a year on Claude through GCP alone.';
+  return 'SQ spends '+(sp.total-sp.known>0.5?'at least ':'')+money(sp.known)+' a year on AI.';
+}
+function ovText(){var g=C.o.gcp;return g.net>0?'Limits in GCP alone would return '+signed(g.net)+' a year, if they win '+S.gcpWin+'% of LOOM’s saving on that spend. They can’t cap a person.':''}
 var C={};
 function compute(){
   C.sp=spend(S);C.o={};OPTS.forEach(function(q){C.o[q.k]=optCalc(S,q.k)});C.c=C.o[S.opt];C.t=tierCalc(S);
   var c=C.c,sp=C.sp,t=C.t,est=sp.total-sp.known;
-  return {known:money(sp.known),total:money(sp.total),model:money(sp.model),
-    gcpTag:S.gcp===2000000?'From SQ':'You typed this',whose:S.opt==='gcp'?'GCP limits’':'LOOM’s',yr1:S.growth>0?', in year one':'',
+  return {head:headText(),known:money(sp.known),total:money(sp.total),model:money(sp.model),
+    gcpTag:S.gcp===2000000?'From SQ':'You typed this',whose:S.opt==='gcp'?'GCP limits’':'LOOM’s',saver:S.opt==='gcp'?'GCP limits save':'LOOM saves',yr1:S.growth>0?', in year one':'',
     basis:(typed(S)===BASE?'These are working estimates. Only the Claude bill through GCP and the headcount came from SQ.':'These use numbers typed in on Try the numbers. Anything striped is still an estimate.')+(allUS()?'':' LOOM is costed as built in '+builtIn()+(keptIn(S.opt)==='no one'?'.':' and maintained in '+keptIn(S.opt)+'.')),
     teamAt:allUS()?'Engineers are costed in the US.':'Engineers are costed as building in '+builtIn()+(keptIn('full')==='no one'?'.':', and maintaining the full scope in '+keptIn('full')+'.'),runFor:S.opt==='gcp'?'GCP limits only':c.n.charAt(0).toLowerCase()+c.n.slice(1),
     pays:paysText(),ovgcp:ovText(),fee:money(orFee(S,C.sp.model)),gcpt:gcpText().replace(/<[^>]+>/g,''),con:S.M.con&&S.M.con.a!=null?pct(S.M.con.a/100,0):'Not known',conNote:S.M.con&&S.M.con.a!=null?'From the scorecard':'Needs a list from every team',
@@ -634,22 +650,23 @@ function L(x1,y1,x2,y2,st){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed
 /* ---------- overview ---------- */
 function rOverview(){
   var sp=C.sp,rows=['gcp','direct','openai','google','other','seats'].filter(function(k){return sp[k]>0.5});
-  $('ov-stack').innerHTML=rows.map(function(k){return '<div class="'+(isEst(k)?'e':'')+'" style="flex:'+(sp[k]/1e6).toFixed(4)+' 1 0;'+(k!=='gcp'&&!isEst(k)?'opacity:.8':'')+'">'+(sp[k]/sp.total*W('ov-stack')>NAME[k].length*9.4+26?'<span>'+NAME[k]+'</span>':'')+'</div>'}).join('');
+  $('ov-stack').innerHTML=rows.map(function(k){return '<div class="'+(isEst(k)?'e':'')+'" style="flex:'+(sp[k]/1e6).toFixed(4)+' 1 0;'+(k!=='gcp'&&!isEst(k)?'opacity:.8':'')+'">'+(function(){var r=sp[k]/sp.total*W('ov-stack'),n=[NAME[k],NAME[k].split(' ')[0]].filter(function(t){return r>t.length*9.4+26})[0];return n?'<span>'+n+'</span>':''})()+'</div>'}).join('');
   $('ov-prov').innerHTML=rows.map(function(k){return '<div><b class="n">'+money(sp[k])+'</b>'+NAME[k]+'<br><span class="tag'+(isEst(k)?'':' k')+'">'+(isEst(k)?'Estimate':'Known')+'</span></div>'}).join('');
-  $('ov-opts').innerHTML=['first','full'].map(function(k){var o=C.o[k];return '<tr><td><b>'+o.n+'</b></td><td data-l="Covers">'+(k==='first'?'Claude through GCP':'Every provider')+', '+money(o.cov)+'</td><td class="r n" data-l="Build, once">'+money(o.build)+'</td><td class="r n" data-l="Run, a year">'+money(o.run)+'</td><td class="r n" data-l="Net, a year"><b class="'+(o.net>=0?'good':'bad')+'">'+signed(o.net)+'</b></td><td class="r n" data-l="Payback">'+mo(o.pay)+'</td></tr>'}).join('');
+  $('ov-opts').innerHTML=['first','full'].map(function(k){var o=C.o[k];return '<tr><td><b>'+o.n+'</b></td><td data-l="Covers">'+(k==='first'?'Claude through GCP':'Every provider')+', '+money(o.cov)+'</td><td class="r n" data-l="Saves, a year">'+money(o.save)+'</td><td class="r n" data-l="Run, a year">'+money(o.run)+'</td><td class="r n" data-l="Net, a year"><b class="'+(o.net>=0?'good':'bad')+'">'+signed(o.net)+'</b></td><td class="r n" data-l="Build, once">'+money(o.build)+'</td><td class="r n" data-l="Payback">'+mo(o.pay)+'</td></tr>'}).join('');
 }
 /* ---------- numbers ---------- */
 var SCEN={known:'Only the bills we know. Everything else counts as zero.',light:'We lean on Claude, so the others add only 25% to it.',avg:'Others split like the average company: OpenAI 31%, Google 9%, the rest 5%, against 55% for Claude.'};
 function rNumbers(){
   var sp=C.sp,c=C.c,l=c.l,keys=['gcp','direct','openai','google','other','seats'].filter(function(k){return sp[k]>0.5||EST.indexOf(k)>=0}),mx=Math.max.apply(null,keys.map(function(k){return sp[k]}).concat([1]));
+  var isG=S.opt==='gcp',win=isG?S.gcpWin/100:1,who=isG?'GCP limits’':'LOOM’s';$('win-row').hidden=!isG;
   $('scen-note').textContent=SCEN[S.scen];
   $('c-spend').innerHTML=keys.map(function(k){return barRow(NAME[k],isEst(k)?'Estimate':(k==='gcp'?'Known':'Typed in'),sp[k],mx,isEst(k)?'hatch':'',money(sp[k]))}).join('');
-  var hint={capcut:money(l.left*0.01)+' for each 1%',disc:money(l.discBase.all*0.01)+' for each 1%',regional:'Up to '+money(sp.gcp*(1-1/1.1)),older:money(l.olderBase.claude*0.02)+' for each tenth',batch:money(l.batchBase.all*0.05)+' for each tenth',lighter:money((l.left-l.capcut)*0.1*(1-S.lightPrice/100))+' for each tenth'};
+  var hint={capcut:money(l.left*0.01*win)+' for each 1%',disc:money(l.discBase.all*0.01)+' for each 1%',regional:'Up to '+money(sp.gcp*(1-1/1.1)),older:money(l.olderBase.claude*0.02)+' for each tenth',batch:money(l.batchBase.all*0.05)+' for each tenth',lighter:money((l.left*(1-S.capcut/100))*0.1*(1-S.lightPrice/100)*win)+' for each tenth'};
   var lm=Math.max(l.lighter,l.capcut,l.disc,l.regional,l.older,l.batch,c.run,Math.abs(c.net),1);
   function lv(k,n){return barRow(n,hint[k],l[k],lm,'g',l[k]>0.5?money(l[k]):'Not counted')}
-  $('c-lev').innerHTML='<div class="sub"><b>From LOOM</b></div>'+lv('lighter','Cheaper models')+lv('capcut','Weekly caps')+barRow('LOOM’s running cost',c.n,c.run,lm,'r',money(-c.run))+
-    '<div class="sub" style="margin-top:8px"><b>Without LOOM</b> ('+(!S.countAll?'not counted':l.procCov<l.proc-0.5?money(l.procCov)+' of it counted':'counted')+' in LOOM’s payback)</div>'+lv('disc','Vendor discount')+lv('regional','Global prices')+lv('older','Newer Opus')+lv('batch','Batch prices')+
-    '<div class="sub" style="margin-top:8px"><b>What’s left for SQ</b></div>'+barRow('LOOM’s net benefit','',c.net,lm,c.net>=0?'':'r',signed(c.net));
+  $('c-lev').innerHTML='<div class="sub"><b>From '+(isG?'GCP limits':'LOOM')+'</b></div>'+lv('lighter','Cheaper models')+lv('capcut','Weekly caps')+barRow(who+' running cost',isG?'':c.n,c.run,lm,'r',money(-c.run))+
+    '<div class="sub" style="margin-top:8px"><b>Without LOOM</b> ('+(!S.countAll?'not counted':l.procCov<l.proc-0.5?money(l.procCov)+' of it counted':'counted')+' in '+who+' payback)</div>'+lv('disc','Vendor discount')+lv('regional','Global prices')+lv('older','Newer Opus')+lv('batch','Batch prices')+
+    '<div class="sub" style="margin-top:8px"><b>What’s left for SQ</b></div>'+barRow(who+' net benefit','',c.net,lm,c.net>=0?'':'r',signed(c.net));
   $('story').innerHTML='LOOM’s '+c.n.toLowerCase().replace('gcp','GCP')+' covers <b>'+money(c.cov)+'</b> of spend and saves <b>'+money(c.save)+'</b> a year. '+(c.net>=0?'After '+money(c.run)+' in running costs, SQ is <b>'+money(c.net)+'</b> a year better off'+(S.growth>0?' in year one':'')+(isFinite(c.pay)?', and the build pays back in <b>'+mo(c.pay).toLowerCase()+'</b>.':'.'):'It costs <b>'+money(c.run)+'</b> to run, so SQ is <b>'+money(-c.net)+'</b> a year worse off. It has to save '+pct(c.be)+' of that spend to cover its own cost.');
   $('opt-what').textContent=WHAT[S.opt];
   if(S.opt==='gcp')$('story').innerHTML=$('story').innerHTML.replace('LOOM’s GCP limits only covers','Setting limits in GCP covers');
@@ -799,8 +816,7 @@ var BUILD=[['Pick a product, pass InfoSec review',6,6],['Set it up with backup a
 function rOptions(){
   var K=OPTS.map(function(q){return C.o[q.k]}),cell=function(f,b){return K.map(function(o){return '<td class="'+(o.k===S.opt?'pick':'')+'" data-l="'+o.n+'">'+(b?'<b>'+f(o)+'</b>':f(o))+'</td>'}).join('')};
   $('opt-tbl').innerHTML='<thead><tr><th></th>'+K.map(function(o){return '<th class="'+(o.k===S.opt?'pick':'')+'">'+o.n+'</th>'}).join('')+'</tr></thead><tbody>'+[
-    ['What it is',function(o){return WHAT[o.k]}],['Covers',function(o){return (o.covers==='gcp'?'Claude through GCP, ':'Every provider, ')+money(o.cov)}],['Build, once',function(o){return money(o.build)}],['Run, a year',function(o){return money(o.run)}],['Breaks even at',function(o){return pct(o.be)+' saved'}],
-    ['Net, a year',function(o){return '<span class="'+(o.net>=0?'good':'bad')+'">'+signed(o.net)+'</span>'},1],['Payback',function(o){return mo(o.pay)},1],['Main drawback',function(o){return AG[o.k]}]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+cell(r[1],r[2])+'</tr>'}).join('')+'</tbody>';
+    ['What it is',function(o){return WHAT[o.k]}],['Covers',function(o){return (o.covers==='gcp'?'Claude through GCP, ':'Every provider, ')+money(o.cov)}],['Saves, a year',function(o){return money(o.save)}],['Run, a year',function(o){return money(o.run)}],['Net, a year',function(o){return '<span class="'+(o.net>=0?'good':'bad')+'">'+signed(o.net)+'</span>'},1],['Build, once',function(o){return money(o.build)}],['Payback',function(o){return mo(o.pay)},1],['Breaks even at',function(o){return pct(o.be)+' saved'}],['Main drawback',function(o){return AG[o.k]}]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td>'+cell(r[1],r[2])+'</tr>'}).join('')+'</tbody>';
   /* net bars around zero */
   var id='c-opts',w=W(id),rh=46,lw=w<520?0:170,lo=Math.min.apply(null,K.map(function(o){return o.net}).concat([0])),hi=Math.max.apply(null,K.map(function(o){return o.net}).concat([0])),pad=78,x0=lw+(lo<0?pad:4),x1=w-pad;if(hi-lo<1)hi=lo+1;
   var X=function(v){return x0+(x1-x0)*(v-lo)/(hi-lo)},step=lw?rh:66,h=step*4+6,s='';
@@ -830,6 +846,7 @@ function drawNeed(){
 function rPlan(){
   var sp=C.sp,q=function(k){return isEst(k)?money(sp[k])+' a year, estimated':money(sp[k])+' a year, typed in'};
   $('confirm').innerHTML=[['Claude through GCP: is the bill before or after a discount?',money(sp.gcp)+' a year','Finance'],['What we pay OpenAI, Google and others',money(sp.rest)+' a year'+(EST.some(isEst)?', estimated':''),'Finance, every team'],['What LOOM costs to build and run',money(C.o.full.build)+' and '+money(C.o.full.run)+' a year, full scope','Tech'],['Is there an on-call team to look after LOOM?','Assumed yes','Tech'],
+    ['How much of LOOM’s saving could GCP limits win alone?',S.gcpWin+'%, our guess','Tech'],
     ['Where will the engineers sit, and what do they cost there?',allUS()?'Costed in the US':'Built in '+builtIn()+', maintained in '+keptIn('full'),'Tech, HR, finance'],
     ['How much spend is people, not in-house systems',S.peopleShare===100?'Not known, shown as 100%':S.peopleShare+'%','Finance, tech'],['Discounts and commitments we already have','Not known','Procurement, finance'],['Do we have Claude Enterprise, or only GCP?','Not known','IT, procurement'],['Whether our data must stay in one region','Not known','Legal, InfoSec'],['Can we enforce all five controls?','Assumed yes','InfoSec, IT'],['Is OpenRouter still an option, and at what fee?','Open','Tech, procurement']].map(function(r,i){return '<tr><td>'+(i<4?'<b>'+r[0]+'</b>':r[0])+'</td><td data-l="Today">'+r[1]+'</td><td data-l="Who">'+r[2]+'</td></tr>'}).join('');
 }
